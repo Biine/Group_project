@@ -9,6 +9,4 @@ void skriv_fizzbuzz(int fran, int till);
 
 double berakna(double a, double b, char operatortecken);
 
-double rektangelarea(double bredd, double hojd);
-
 #endif
