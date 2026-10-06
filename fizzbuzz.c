@@ -1,6 +1,6 @@
 #include "verktyg.h"
 
-void fizzbuzz(int fran, int till)
+void skriv_fizzbuzz(int fran, int till)
 {
     for (int i = fran; i <= till; i++)
     {
