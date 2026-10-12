@@ -120,11 +120,8 @@ int main(void)
         case 0:
             printf("Avslutar.\n");
             break;
-
         default:
-        {
             printf("Ogiltigt val, forsok igen.\n");
-        }
         }
     } while (val != 0);
 
