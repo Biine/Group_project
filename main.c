@@ -121,7 +121,9 @@ int main(void)
             break;
 
         default:
+        {
             printf("Ogiltigt val, forsok igen.\n");
+        }
         }
     } while (val != 0);
 
