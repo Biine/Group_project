@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "verktyg.h"
 
 void skriv_fizzbuzz(int fran, int till)
