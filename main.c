@@ -88,7 +88,23 @@ int main(void)
             printf("Resultat: %.2f\n", berakna(a, b, operatortecken));
             break;
         }
-        case 12: 
+        case 10:
+        {
+            int tal[20];
+            int antal;
+
+            printf("Hur manga tal vill du kontrollera (max 20)? ");
+            scanf("%d", &antal);
+            for (int i = 0; i < antal; i++)
+            {
+                printf("Tal %d: ", i + 1);
+                scanf("%d", &tal[i]);
+            }
+
+            printf("Antal primtal : % d\n", raknar_primtal_i_array(tal, antal));
+            break;
+        }
+        case 12:
         {
             double a, b;
 
