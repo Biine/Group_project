@@ -10,6 +10,8 @@ static void skriv_meny(void)
     printf("4. Kontrollera om ett tal ar ett primtal\n");
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
+    printf("8. Storst rektangel i en lista\n");
+    printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -88,6 +90,28 @@ int main(void)
             printf("Resultat: %.2f\n", berakna(a, b, operatortecken));
             break;
         }
+
+        case 8:
+        {
+            double bredder[20], hojder[20];
+            int antal;
+            double storsta_area;
+            int index;
+
+            printf("Hur manga rektanglar vill du jamfora (max 20)? ");
+            scanf("%d", &antal);
+            for(int i=0;i<antal; i++)
+            {
+                printf("Rektangel %d, bredd och hojd: ", i + 1);
+                scanf("%lf %lf", &bredder[i], &hojder[i]);
+            }
+            
+            storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
+            printf("Storst area ar %.2f, rektangel nummer %d\n", storsta_area, index);
+            break;
+        }
+
+      
         case 10:
         {
             int tal[20];
@@ -104,6 +128,19 @@ int main(void)
             printf("Antal primtal : % d\n", raknar_primtal_i_array(tal, antal));
             break;
         }
+
+        case 11:
+        {
+            int fran, till;
+            char sammanfattning[100];
+
+            printf("Ange start och slut (t.ex. 1 20): ");
+            scanf("%d %d", &fran, &till);
+            fizzbuzz_sammanfattning(fran, till, sammanfattning);
+            printf("%s\n", sammanfattning);
+            break;
+        }
+
         case 12:
         {
             double a, b;
