@@ -10,6 +10,7 @@ static void skriv_meny(void)
     printf("4. Kontrollera om ett tal ar ett primtal\n");
     printf("5. FizzBuzz for ett intervall\n");
     printf("6. Enkel rakning (+, -, *, /)\n");
+    printf("7. Konvertera flera temperaturer (Celsius -> Fahrenheit)\n");
     printf("8. Storst rektangel i en lista\n");
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
@@ -89,6 +90,27 @@ int main(void)
             printf("Ange uttryck, t.ex. \"4 + 2\": ");
             scanf("%lf %c %lf", &a, &operatortecken, &b);
             printf("Resultat: %.2f\n", berakna(a, b, operatortecken));
+            break;
+        }
+
+        case 7:
+        {
+            double matningar[20];
+            int antal;
+            printf("Hur manga temperaturer vill du konvertera (max 20)? ");
+            scanf("%d", &antal);
+            printf("Ange temperaturer i Celsius: ");
+            for (int i = 0; i < antal; i++)
+            {
+                scanf("%lf", &matningar[i]);
+            }
+            konvertera_serie(matningar, antal);
+            printf("Konverterade temperaturer i Fahrenheit: ");
+            for (int i = 0; i < antal; i++)
+            {
+                printf("%.2f ", matningar[i]);
+            }
+            printf("\n");
             break;
         }
 
