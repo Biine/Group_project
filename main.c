@@ -16,7 +16,6 @@ static void skriv_meny(void)
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
-    printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -186,15 +185,6 @@ int main(void)
             printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
             break;
         }    
-
-        case 18:
-        
-            frigor_matlogg(matlogg);
-            matlogg = NULL;
-            matlogg_antal = 0;
-            printf("Matloggen ar frigjord.\n");
-            break;
-            
 
 
         case 0:
