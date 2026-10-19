@@ -18,4 +18,5 @@ void konvertera_serie(double matningar[], int antal);
 void berakna_loggstatistik(double *logg, int antal, double *min_ut,
 double *max_ut, double *medel_ut);
 void frigor_matlogg(double *logg);
+void skriv_matlogg(double *logg, int antal);
 #endif

@@ -15,6 +15,7 @@ static void skriv_meny(void)
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("15. Skriv ut matloggen\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
@@ -127,7 +128,7 @@ int main(void)
 
             printf("Hur manga rektanglar vill du jamfora (max 20)? ");
             scanf("%d", &antal);
-            for(int i=0;i<antal; i++)
+            for (int i = 0; i < antal; i++)
             {
                 printf("Rektangel %d, bredd och hojd: ", i + 1);
                 scanf("%lf %lf", &bredder[i], &hojder[i]);
@@ -138,7 +139,6 @@ int main(void)
             break;
         }
 
-      
         case 10:
         {
             int tal[20];
@@ -178,7 +178,14 @@ int main(void)
             byt_plats(&a, &b);
             printf("Efter: a = %.2f, b = %.2f\n", a, b);
             break;
-        }    
+        }   
+            
+        case 15:
+        {
+            skriv_matlogg(matlogg, matlogg_antal);
+            break;
+        }
+            
         case 16: 
         {
             double min, max, medel;
@@ -195,11 +202,10 @@ int main(void)
             printf("Matloggen ar frigjord.\n");
             break;
             
-
-
+       
         case 0:
-        
-            if (matlogg != NULL) {
+            if (matlogg != NULL)
+            {
                 frigor_matlogg(matlogg);
                 matlogg = NULL;
                 matlogg_antal = 0;
