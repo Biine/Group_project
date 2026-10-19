@@ -16,6 +16,8 @@ static void skriv_meny(void)
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
     printf("15. Skriv ut matloggen\n");
+    printf("16. Statistik for matloggen (min/max/medel)\n");
+    printf("18. Frigor matloggen\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -176,12 +178,31 @@ int main(void)
             byt_plats(&a, &b);
             printf("Efter: a = %.2f, b = %.2f\n", a, b);
             break;
-        }
+        }   
+            
         case 15:
         {
             skriv_matlogg(matlogg, matlogg_antal);
             break;
         }
+            
+        case 16: 
+        {
+            double min, max, medel;
+            berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
+            printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
+            break;
+        }    
+
+        case 18:
+        
+            frigor_matlogg(matlogg);
+            matlogg = NULL;
+            matlogg_antal = 0;
+            printf("Matloggen ar frigjord.\n");
+            break;
+            
+       
         case 0:
             if (matlogg != NULL)
             {
@@ -191,10 +212,12 @@ int main(void)
             }
             printf("Avslutar.\n");
             break;
+
         default:
-            printf("Ogiltigt val, forsok igen.\n");
-        }
-    } while (val != 0);
+            printf("Ogiltigt val, forsok igen.\n");    
+        }    
+
+    }while (val != 0);
 
     return 0;
 }
