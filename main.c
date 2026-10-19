@@ -182,6 +182,17 @@ int main(void)
             skriv_matlogg(matlogg, matlogg_antal);
             break;
         }
+
+        case 17: {
+            int kopia_antal = matlogg_antal;
+            double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
+            printf(”Kopierade %d matning(ar) till en ny logg:\n”, kopia_antal);
+            skriv_matlogg(kopia, kopia_antal);
+            frigor_matlogg(kopia);
+            printf(”(Kopian ar nu frigjord igen -- den var bara for testet.)\n”);
+            break;
+        }
+
         case 0:
             if (matlogg != NULL)
             {

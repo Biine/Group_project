@@ -16,4 +16,6 @@ void fizzbuzz_sammanfattning(int fran, int till, char *sammanfattning);
 void konvertera_serie(double matningar[], int antal);
 
 void skriv_matlogg(double *logg, int antal);
+
+double *kopiera_matlogg(double *logg, int antal);
 #endif
