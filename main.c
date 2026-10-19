@@ -12,6 +12,7 @@ static void skriv_meny(void)
     printf("6. Enkel rakning (+, -, *, /)\n");
     printf("7. Konvertera flera temperaturer (Celsius -> Fahrenheit)\n");
     printf("8. Storst rektangel i en lista\n");
+    printf("9. Flera multiplikationstabeller\n");
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
@@ -134,6 +135,22 @@ int main(void)
 
             storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
             printf("Storst area ar %.2f, rektangel nummer %d\n", storsta_area, index);
+            break;
+        }
+        case 9: 
+        {
+            int tal[20];
+            int antal;
+            
+            printf("Hur manga tabeller vill du skriva ut (max 20)? ");
+            scanf("%d", &antal);
+            for (int i = 0; i < antal; i++) 
+            {
+                printf("Tal %d: ", i + 1);
+                scanf("%d", &tal[i]);
+            }
+
+            skriv_flera_tabeller(tal, antal);
             break;
         }
 
