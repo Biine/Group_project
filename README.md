@@ -120,7 +120,7 @@ git push origin <namn>/uppdragN
 
 | Fil | Funktion | Ansvarig | Granskare | Status |
 |---|---|---|---|---|
-| `matlogg_lagg_till.c` | `lagg_till_matning()` | Ej fördelad | – | Planerad |
+| `matlogg_lagg_till.c` | `lagg_till_matning()` | Dalila | – | Planerad |
 | `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Ej fördelad | – | Planerad |
 | `matlogg_skriv.c` | `skriv_matlogg()` | Ej fördelad | – | Planerad |
 | `matlogg_statistik.c` | `berakna_loggstatistik()` | Ej fördelad | – | Planerad |
