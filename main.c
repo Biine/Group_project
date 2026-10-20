@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <stdio.h>
 #include "verktyg.h"
 
@@ -28,6 +29,8 @@ int main(void)
     int val;
     double *matlogg = NULL;
     int matlogg_antal = 0;
+    Sensormatning *sensorregister = NULL;
+    int sensorregister_antal = 0;
 
     do
     {
@@ -227,6 +230,9 @@ int main(void)
                 matlogg = NULL;
                 matlogg_antal = 0;
             }
+	    free(sensorregister);
+	    sensorregister = NULL;
+	    sensorregister_antal = 0;
             printf("Avslutar.\n");
             break;
 
