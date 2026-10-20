@@ -124,7 +124,7 @@ git push origin <namn>/uppdragN
 | `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Ej fördelad | – | Planerad |
 | `matlogg_skriv.c` | `skriv_matlogg()` | Ej fördelad | – | Planerad |
 | `matlogg_statistik.c` | `berakna_loggstatistik()` | Sabine | – | Planerad |
-| `matlogg_kopiera.c` | `kopiera_matlogg()` | Ej fördelad | – | Planerad |
+| `matlogg_kopiera.c` | `kopiera_matlogg()` | Elma | – | Planerad |
 | `matlogg_frigor.c` | `frigor_matlogg()` | Sabine | – | Planerad |
 
 ---
