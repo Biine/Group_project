@@ -20,6 +20,7 @@ static void skriv_meny(void)
     printf("14. Ta bort senaste matningen\n");
     printf("15. Skriv ut matloggen\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
+    printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("19. Lagg till en sensormatning\n");
     printf("21. Medelvarde for sensorregistret\n");
