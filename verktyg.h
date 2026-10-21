@@ -30,4 +30,5 @@ double *ta_bort_senaste_matning(double *logg, int *antal);
 Sensormatning *lagg_till_sensormatning(Sensormatning *reg, int *antal,
 const char *namn, double varde);
 double medelvarde_sensorregister(Sensormatning *reg, int antal);
+int hitta_sensor(Sensormatning *reg, int antal, const char *namn);
 #endif
