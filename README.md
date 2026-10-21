@@ -110,6 +110,27 @@ git push origin <namn>/uppdragN
 
 ---
 
+## Uppdrag 4 – Sensorregistret
+
+*Strukturer och filhantering. Menyval 19–24.*
+
+### Planering och ansvar
+
+*Arbetsfördelning enligt Elmas meddelande. Granskare och testresultat fylls i av gruppen. Status är planerad tills respektive funktion är färdig och testad.*
+
+| Fil | Funktion | Ansvarig | Granskare | Status |
+|---|---|---|---|---|
+| `sensor_lagg_till.c` | `lagg_till_sensormatning()` | Sabine | – | Planerad |
+| `sensor_skriv.c` | `skriv_sensorregister()` | Dalila | – | Planerad |
+| `sensor_medelvarde.c` | `medelvarde_sensorregister()` | Elma | – | Planerad |
+| `sensor_hitta.c` | `hitta_sensor()` | Aktham | – | Planerad |
+| `sensor_spara.c` | `spara_sensorregister()` | Oscar | – | Planerad |
+| `sensor_lasa.c` | `lasa_sensorregister()` | Oscar | – | Planerad |
+
+Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter, spara och läsa in sensormätningar. `main.c` utökas med menyval 19–24 och `verktyg.h` med nödvändiga funktionsdeklarationer. Gruppen samordnar gemensamma ändringar innan individuella branches skapas.
+
+---
+
 ## Uppdrag 3 – En växande mätlogg
 
 *Dynamisk minneshantering. Menyval 13–18.*
@@ -169,7 +190,7 @@ git push origin <namn>/uppdragN
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Filer för Uppdrag 3 läggs till när de är klara.
+Filerna ligger i projektets rot. Filer för Uppdrag 3 och 4 läggs till när de är klara.
 
 ```text
 Group_project/
@@ -188,7 +209,13 @@ Group_project/
 ├── matlogg_skriv.c
 ├── matlogg_statistik.c
 ├── matlogg_kopiera.c
-└── matlogg_frigor.c
+├── matlogg_frigor.c
+├── sensor_lagg_till.c
+├── sensor_skriv.c
+├── sensor_medelvarde.c
+├── sensor_hitta.c
+├── sensor_spara.c
+└── sensor_lasa.c
 ```
 
 - `main.c` – programmets meny och anrop till funktionerna.
@@ -214,6 +241,13 @@ gcc -Wall -Wextra -Wpedantic -std=c17 main.c temperatur.c geometri.c multiplikat
 
 ```powershell
 gcc -Wall -Wextra -Wpedantic -std=c17 main.c temperatur.c geometri.c multiplikation.c primtal.c fizzbuzz.c kalkylator.c matlogg_lagg_till.c matlogg_ta_bort.c matlogg_skriv.c matlogg_statistik.c matlogg_kopiera.c matlogg_frigor.c -o verktygslada.exe
+.\verktygslada.exe
+```
+
+**Uppdrag 4 (Windows / PowerShell, när samtliga filer för Uppdrag 1–4 finns):**
+
+```powershell
+gcc -Wall -Wextra -Wpedantic -std=c17 main.c temperatur.c geometri.c multiplikation.c primtal.c fizzbuzz.c kalkylator.c matlogg_lagg_till.c matlogg_ta_bort.c matlogg_skriv.c matlogg_statistik.c matlogg_kopiera.c matlogg_frigor.c sensor_lagg_till.c sensor_skriv.c sensor_medelvarde.c sensor_hitta.c sensor_spara.c sensor_lasa.c -o verktygslada.exe
 .\verktygslada.exe
 ```
 
