@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include "verktyg.h"
 
-double *kopiera_matlogg(double *logg, int antak)
+double *kopiera_matlogg(double *logg, int antal)
 {
     if (antal == 0 || logg == NULL)
     {

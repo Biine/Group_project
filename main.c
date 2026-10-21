@@ -216,17 +216,15 @@ int main(void)
             break;
         }
 
-        
 
-            
-        case 16: 
+        case 16:
         {
             double min, max, medel;
             berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
             printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
             break;
-        }    
-        
+        }
+
         case 17: {
             int kopia_antal = matlogg_antal;
             double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
@@ -238,15 +236,13 @@ int main(void)
         }
 
         case 18:
-        
             frigor_matlogg(matlogg);
             matlogg = NULL;
             matlogg_antal = 0;
             printf("Matloggen ar frigjord.\n");
             break;
-            
 
-	
+
 	case 19: {
 	    char namn[50];
 	    double varde;
@@ -275,8 +271,8 @@ int main(void)
             break;
 
         default:
-            printf("Ogiltigt val, forsok igen.\n");    
-        }    
+            printf("Ogiltigt val, forsok igen.\n");
+        }
 
     }while (val != 0);
 
