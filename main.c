@@ -250,14 +250,14 @@ int main(void)
 	case 19: {
 	    char namn[50];
 	    double varde;
-	    printf(”Namn pa sensorn (utan mellanslag): ”);
-	    scanf(”%49s”, namn);
-	    printf(”Matvarde: ”);
-	    scanf(”%lf”, &varde);
+	    printf("Namn pa sensorn (utan mellanslag): ");
+	    scanf("%49s", namn);
+	    printf("Matvarde: ");
+	    scanf("%lf", &varde);
 	    sensorregister = lagg_till_sensormatning(sensorregister,
 			&sensorregister_antal, namn, varde);
 
-	    printf(”Sensorregistret innehaller nu %d post(er).\n”,
+	    printf("Sensorregistret innehaller nu %d post(er).\n",
 		sensorregister_antal);
 	    break;
 	}
