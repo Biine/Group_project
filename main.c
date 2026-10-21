@@ -20,9 +20,10 @@ static void skriv_meny(void)
     printf("14. Ta bort senaste matningen\n");
     printf("15. Skriv ut matloggen\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
+    printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
-    
     printf("19. Lagg till en sensormatning\n");
+    printf("21. Medelvarde for sensorregistret\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -145,14 +146,14 @@ int main(void)
             printf("Storst area ar %.2f, rektangel nummer %d\n", storsta_area, index);
             break;
         }
-        case 9: 
+        case 9:
         {
             int tal[20];
             int antal;
-            
+
             printf("Hur manga tabeller vill du skriva ut (max 20)? ");
             scanf("%d", &antal);
-            for (int i = 0; i < antal; i++) 
+            for (int i = 0; i < antal; i++)
             {
                 printf("Tal %d: ", i + 1);
                 scanf("%d", &tal[i]);
@@ -216,7 +217,6 @@ int main(void)
             break;
         }
 
-
         case 16:
         {
             double min, max, medel;
@@ -225,13 +225,14 @@ int main(void)
             break;
         }
 
-        case 17: {
+        case 17:
+        {
             int kopia_antal = matlogg_antal;
             double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
-            printf(”Kopierade %d matning(ar) till en ny logg:\n”, kopia_antal);
+            printf("Kopierade %d matning(ar) till en ny logg:\n", kopia_antal);
             skriv_matlogg(kopia, kopia_antal);
             frigor_matlogg(kopia);
-            printf(”(Kopian ar nu frigjord igen -- den var bara for testet.)\n”);
+            printf("(Kopian ar nu frigjord igen -- den var bara for testet.)\n");
             break;
         }
 
@@ -242,21 +243,26 @@ int main(void)
             printf("Matloggen ar frigjord.\n");
             break;
 
+        case 19:
+        {
+            char namn[50];
+            double varde;
+            printf("Namn pa sensorn (utan mellanslag): ");
+            scanf("%49s", namn);
+            printf("Matvarde: ");
+            scanf("%lf", &varde);
+            sensorregister = lagg_till_sensormatning(sensorregister,
+                                                     &sensorregister_antal, namn, varde);
 
-	case 19: {
-	    char namn[50];
-	    double varde;
-	    printf("Namn pa sensorn (utan mellanslag): ");
-	    scanf("%49s", namn);
-	    printf("Matvarde: ");
-	    scanf("%lf", &varde);
-	    sensorregister = lagg_till_sensormatning(sensorregister,
-			&sensorregister_antal, namn, varde);
+            printf("Sensorregistret innehaller nu %d post(er).\n",
+                   sensorregister_antal);
+            break;
+        }
 
-	    printf("Sensorregistret innehaller nu %d post(er).\n",
-		sensorregister_antal);
-	    break;
-	}
+        case 21:
+            printf("Medelvarde: %.2f\n", medelvarde_sensorregister(sensorregister, sensorregister_antal));
+            break;
+
         case 0:
             if (matlogg != NULL)
             {
@@ -264,9 +270,9 @@ int main(void)
                 matlogg = NULL;
                 matlogg_antal = 0;
             }
-	    free(sensorregister);
-	    sensorregister = NULL;
-	    sensorregister_antal = 0;
+            free(sensorregister);
+            sensorregister = NULL;
+            sensorregister_antal = 0;
             printf("Avslutar.\n");
             break;
 
@@ -274,7 +280,7 @@ int main(void)
             printf("Ogiltigt val, forsok igen.\n");
         }
 
-    }while (val != 0);
+    } while (val != 0);
 
     return 0;
 }
