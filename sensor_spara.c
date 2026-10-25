@@ -8,7 +8,7 @@ void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal)
 
     if (file == NULL)
     {
-        perror("Kunde inte öppna filen");
+        perror("Kunde inte oppna filen");
         return;
     }
 

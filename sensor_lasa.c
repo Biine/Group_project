@@ -10,7 +10,7 @@ Sensormatning *lasa_sensorregister(const char *filnamn, int *antal_ut)
 
     if (file == NULL)
     {
-        perror("Kunde inte öppna filen");
+        perror("Kunde inte oppna filen");
         *antal_ut = 0;
         return NULL;
     }
