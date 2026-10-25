@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <stdio.h>
 #include "verktyg.h"
 
@@ -12,11 +13,22 @@ static void skriv_meny(void)
     printf("6. Enkel rakning (+, -, *, /)\n");
     printf("7. Konvertera flera temperaturer (Celsius -> Fahrenheit)\n");
     printf("8. Storst rektangel i en lista\n");
+    printf("9. Flera multiplikationstabeller\n");
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+<<<<<<< HEAD
     printf("13. Lagg till en matning i matloggen\n");
+=======
+    printf("14. Ta bort senaste matningen\n");
+>>>>>>> 083c4620231e2586a3da9529a46d8c1dafe811f8
     printf("15. Skriv ut matloggen\n");
+    printf("16. Statistik for matloggen (min/max/medel)\n");
+    printf("17. Kopiera matloggen\n");
+    printf("18. Frigor matloggen\n");
+    printf("19. Lagg till en sensormatning\n");
+    printf("21. Medelvarde for sensorregistret\n");
+    printf("22. Hitta en sensor via namn\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -26,6 +38,8 @@ int main(void)
     int val;
     double *matlogg = NULL;
     int matlogg_antal = 0;
+    Sensormatning *sensorregister = NULL;
+    int sensorregister_antal = 0;
 
     do
     {
@@ -137,6 +151,22 @@ int main(void)
             printf("Storst area ar %.2f, rektangel nummer %d\n", storsta_area, index);
             break;
         }
+        case 9:
+        {
+            int tal[20];
+            int antal;
+
+            printf("Hur manga tabeller vill du skriva ut (max 20)? ");
+            scanf("%d", &antal);
+            for (int i = 0; i < antal; i++)
+            {
+                printf("Tal %d: ", i + 1);
+                scanf("%d", &tal[i]);
+            }
+
+            skriv_flera_tabeller(tal, antal);
+            break;
+        }
 
         case 10:
         {
@@ -188,11 +218,84 @@ int main(void)
             printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
             break;
         }
+        case 14:
+        {
+            matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
+            printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+            break;
+        }
+
+>>>>>>> 083c4620231e2586a3da9529a46d8c1dafe811f8
         case 15:
         {
             skriv_matlogg(matlogg, matlogg_antal);
             break;
         }
+
+        case 16:
+        {
+            double min, max, medel;
+            berakna_loggstatistik(matlogg, matlogg_antal, &min, &max, &medel);
+            printf("Min: %.2f, Max: %.2f, Medel: %.2f\n", min, max, medel);
+            break;
+        }
+
+        case 17:
+        {
+            int kopia_antal = matlogg_antal;
+            double *kopia = kopiera_matlogg(matlogg, matlogg_antal);
+            printf("Kopierade %d matning(ar) till en ny logg:\n", kopia_antal);
+            skriv_matlogg(kopia, kopia_antal);
+            frigor_matlogg(kopia);
+            printf("(Kopian ar nu frigjord igen -- den var bara for testet.)\n");
+            break;
+        }
+
+        case 18:
+            frigor_matlogg(matlogg);
+            matlogg = NULL;
+            matlogg_antal = 0;
+            printf("Matloggen ar frigjord.\n");
+            break;
+
+        case 19:
+        {
+            char namn[50];
+            double varde;
+            printf("Namn pa sensorn (utan mellanslag): ");
+            scanf("%49s", namn);
+            printf("Matvarde: ");
+            scanf("%lf", &varde);
+            sensorregister = lagg_till_sensormatning(sensorregister,
+                                                     &sensorregister_antal, namn, varde);
+
+            printf("Sensorregistret innehaller nu %d post(er).\n",
+                   sensorregister_antal);
+            break;
+        }
+
+        case 21:
+            printf("Medelvarde: %.2f\n", medelvarde_sensorregister(sensorregister, sensorregister_antal));
+            break;
+
+    case 22:
+    {
+        char namn[50];
+        printf("Vilket namn vill du soka efter? ");
+        scanf("%49s", namn);
+        int index = hitta_sensor(sensorregister, sensorregister_antal, namn);
+        if (index == -1)
+        {
+            printf("Hittade ingen sensor med namnet \"%s\".\n", namn);
+        }
+        else
+        {
+            printf("Hittade \"%s\" pa plats %d, varde %.2f\n",
+                namn, index, sensorregister[index].varde);
+        }
+        break;
+    }
+
         case 0:
             if (matlogg != NULL)
             {
@@ -200,11 +303,16 @@ int main(void)
                 matlogg = NULL;
                 matlogg_antal = 0;
             }
+            free(sensorregister);
+            sensorregister = NULL;
+            sensorregister_antal = 0;
             printf("Avslutar.\n");
             break;
+
         default:
             printf("Ogiltigt val, forsok igen.\n");
         }
+
     } while (val != 0);
 
     return 0;

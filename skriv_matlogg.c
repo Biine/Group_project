@@ -1,12 +1,13 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "verktyg.h"
 
 void skriv_matlogg(double *logg, int antal)
 {
 
-    if (antal == 0)
+    if (logg == NULL || antal == 0)
     {
-        printf("Matloggen är tom.\n");
+        printf("Matloggen ar tom.\n");
         return;
     }
 
