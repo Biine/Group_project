@@ -1,9 +1,10 @@
 #ifndef VERKTYG_H
 #define VERKTYG_H
 
-typedef struct {
-	char namn[50];
-	double varde;
+typedef struct
+{
+    char namn[50];
+    double varde;
 } Sensormatning;
 
 double celsius_till_fahrenheit(double celsius);
@@ -21,14 +22,17 @@ void fizzbuzz_sammanfattning(int fran, int till, char *sammanfattning);
 void konvertera_serie(double matningar[], int antal);
 
 void berakna_loggstatistik(double *logg, int antal, double *min_ut,
-double *max_ut, double *medel_ut);
+                           double *max_ut, double *medel_ut);
 void frigor_matlogg(double *logg);
 void skriv_matlogg(double *logg, int antal);
 
 double *kopiera_matlogg(double *logg, int antal);
 double *ta_bort_senaste_matning(double *logg, int *antal);
 Sensormatning *lagg_till_sensormatning(Sensormatning *reg, int *antal,
-const char *namn, double varde);
+                                       const char *namn, double varde);
 double medelvarde_sensorregister(Sensormatning *reg, int antal);
 int hitta_sensor(Sensormatning *reg, int antal, const char *namn);
+void spara_sensorregister(const char *filnamn, Sensormatning *reg, int antal);
+Sensormatning *lasa_sensorregister(const char *filnamn, int *antal_ut);
+
 #endif
