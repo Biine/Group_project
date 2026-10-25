@@ -24,6 +24,7 @@ static void skriv_meny(void)
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("19. Lagg till en sensormatning\n");
+    printf("20. Skriv ut sensorregistret\n");
     printf("21. Medelvarde for sensorregistret\n");
     printf("22. Hitta en sensor via namn\n");
     printf("0. Avsluta\n");
@@ -269,6 +270,10 @@ int main(void)
                    sensorregister_antal);
             break;
         }
+
+        case 20:
+            skriv_sensorregister(sensorregister, sensorregister_antal);
+            break;  
 
         case 21:
             printf("Medelvarde: %.2f\n", medelvarde_sensorregister(sensorregister, sensorregister_antal));
