@@ -17,12 +17,14 @@ static void skriv_meny(void)
     printf("10. Rakna primtal i en lista\n");
     printf("11. FizzBuzz-sammanfattning\n");
     printf("12. Byt plats pa tva tal\n");
+    printf("13. Lagg till en matning i matloggen\n");
     printf("14. Ta bort senaste matningen\n");
     printf("15. Skriv ut matloggen\n");
     printf("16. Statistik for matloggen (min/max/medel)\n");
     printf("17. Kopiera matloggen\n");
     printf("18. Frigor matloggen\n");
     printf("19. Lagg till en sensormatning\n");
+    printf("20. Skriv ut sensorregistret\n");
     printf("21. Medelvarde for sensorregistret\n");
     printf("22. Hitta en sensor via namn\n");
     printf("23. Spara sensorregistret till fil\n");
@@ -207,6 +209,15 @@ int main(void)
             break;
         }
 
+        case 13: 
+        {
+            double varde;
+            printf("Ange matvarde att lagga till: ");
+            scanf("%lf", &varde);
+            matlogg = lagg_till_matning(matlogg, &matlogg_antal, varde);
+            printf("Matloggen innehaller nu %d matning(ar).\n", matlogg_antal);
+            break;
+        }
         case 14:
         {
             matlogg = ta_bort_senaste_matning(matlogg, &matlogg_antal);
@@ -261,6 +272,10 @@ int main(void)
                    sensorregister_antal);
             break;
         }
+
+        case 20:
+            skriv_sensorregister(sensorregister, sensorregister_antal);
+            break;  
 
         case 21:
             printf("Medelvarde: %.2f\n", medelvarde_sensorregister(sensorregister, sensorregister_antal));
