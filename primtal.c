@@ -20,6 +20,7 @@ int ar_primtal(int tal)
 
 int raknar_primtal_i_array(int tal[], int antal)
 {
+    // Kontrollerar om talet ar primtal ///////
     int count = 0;
 
     for (int i = 0; i < antal; i++)
