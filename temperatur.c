@@ -2,8 +2,9 @@
 
 double celsius_till_fahrenheit(double celsius)
 {
-    // Omvandlar fran Celsius till Fahrenheit
-    return (celsius * 9.0 / 5.0) + 32.0;
+    // Omvandlar temperaturen fran Celsius till Fahrenheit
+    double farenheit = celsius * 9.0 / 5.0 + 32.0;
+    return farenheit;
 }
 
 void konvertera_serie(double matningar[], int antal)
