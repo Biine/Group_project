@@ -6,107 +6,45 @@ Ett gemensamt konsolprogram i C. Vi utvecklar programmet steg för steg och trä
 
 **Gruppmedlemmar:** Sabine , Elma, Dalila, Oscar och Aktham.
 
-## Arbetsmall för nya uppdrag
+## Arbetsflöde
 
-*Kopiera mallen när vi får ett nytt uppdrag. Lägg det nya uppdraget överst bland uppdragen nedan.*
+Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskning och merge finns i [WORKFLOW.md](WORKFLOW.md).
 
-<details open>
-<summary><strong>Planering → Utveckling → Pull Request → Granskning → Merge</strong></summary>
+---
 
-### 1. Planera tillsammans
+## Uppdrag 5 – Makefile och Merge Conflicts
 
-Fyll i ansvarsfördelningen för **varje nytt uppdrag** innan arbetet börjar. Varje funktion ska ha en ansvarig och en annan person som granskar den.
+*Automatiserad kompilering och övning i att skapa och lösa merge conflicts med Git.*
 
-- [ ] Läs uppgiften och diskutera kraven.
-- [ ] Bestäm vem som gör vilken fil och funktion.
-- [ ] Bestäm vem som granskar och testar varje medlems arbete.
-- [ ] Bestäm i vilken ordning vi ska merga till `main`.
-- [ ] Skriv ansvar och plan i README.
+### Planering och ansvar
 
-### 2. Skapa en egen branch
-Börja från den senaste versionen av `main`:
+*Gruppen arbetade med en gemensam Makefile och genomförde konfliktövningar parvis. En person mergade sina ändringar först, medan den andra löste konflikten. Följande arbete har rapporterats som klart i gruppchatten.*
 
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c <namn>/uppdragN
-```
+| Fil | Funktion / uppgift | Deltagare | Status |
+|---|---|---|---|
+| `Makefile` | Bygg och rensning av programmet | Gruppen | Klar |
+| `.gitignore` | Ignorera `verktygslada.exe` | Gruppen | Klar |
+| `temperatur.c` | `celsius_till_fahrenheit()` – konfliktövning | Sabine och Aktham | Klar |
+| `geometri.c` | `rektangelarea()` – konfliktövning | Aktham och Oscar | Klar |
+| `primtal.c` | `raknar_primtal_i_array()` – konfliktövning | Oscar och Dalila | Klar |
+| `temperatur.c` | Konfliktövning | Dalila och Elma | Klar |
+| `temperatur.c` | Konfliktövning | Elma och Sabine | Klar |
 
-### 3. Utveckla och dokumentera
-- [ ] Skriv din funktion och gör bara de ändringar som behövs.
-- [ ] Testa din kod lokalt.
-- [ ] Skriv tydliga commit-meddelanden.
-- [ ] Uppdatera README med ansvar och resultat för uppdraget.
+### Genomförande
 
-```bash
-git status
-git add <ändrade-filer>
-git commit -m "Beskriv vad du har gjort"
-git push -u origin <namn>/uppdragN
-```
+Gruppen lade till en `Makefile` för att bygga projektet och en uppdatering av `.gitignore` för att inte versionshantera den kompilerade programfilen.
 
-### 4. Öppna Pull Request
-- [ ] Öppna en Pull Request från din branch till `main`.
-- [ ] Beskriv ändringarna och vad du har testat.
-- [ ] Be en annan gruppmedlem att granska och testa din branch.
+I konfliktövningarna skapade deltagarna var sin branch utifrån samma utgångsläge och ändrade samma funktion. Den ena ändringen mergades först. Därefter mergades den andra branchen, konflikten löstes manuellt och resultatet sparades i Git-historiken.
 
-### 5. En annan medlem testar och granskar
-Granskaren sparar sina egna ändringar först och hämtar sedan branchen till en **egen lokal testbranch**:
+### Testresultat
 
-```bash
-git fetch origin
-git switch -c test/kollega origin/<namn>/uppdragN
-```
+*Enligt gruppens gemensamma kontroll i chatten:*
 
-- [ ] Bygg och kör programmet.
-- [ ] Testa den nya funktionen och relevanta gamla funktioner.
-- [ ] Kontrollera kod och eventuella varningar.
-- [ ] Skriv testresultat eller fel som kommentar i Pull Request.
-- [ ] Om allt fungerar: välj **Review changes → Approve** på GitHub.
-- [ ] Om något behöver ändras: begär rättning och testa igen innan godkännande.
+- [x] `make` bygger programmet.
+- [x] `make clean` och en ny byggning fungerar.
+- [x] Konflikterna har lösts och ändringarna syns i `git log`.
 
-Efter testet: byt tillbaka till din egen branch och ta bort testbranchen om du inte behöver den. Använd rätt namn för din egen branch.
-
-```bash
-git switch <din-egen-branch>
-git branch -D test/kollega
-```
-
-### 6. Merge – en person i taget
-- [ ] Vänta på granskning och godkännande.
-- [ ] Kontrollera att Pull Request är uppdaterad mot senaste `main`.
-- [ ] Om andra har mergat före dig, uppdatera först din branch:
-
-```bash
-git switch main
-git pull --ff-only origin main
-git switch <namn>/uppdragN
-git merge main
-# Bygg och testa igen
-git push origin <namn>/uppdragN
-```
-
-- [ ] När allt är godkänt: merga Pull Request till `main` på GitHub.
-- [ ] Meddela gruppen att nästa person kan gå vidare.
-- [ ] Vid merge conflict: avbryt med `git merge --abort` och be gruppen/läraren om hjälp.
-
-### 7. Kontrollera och uppdatera README
-- [ ] Hämta senaste `main` och bygg hela projektet.
-- [ ] Testa alla relevanta menyval.
-- [ ] Skriv vem som arbetade med vad och vem som granskade.
-- [ ] Uppdatera status i README och dokumentera viktiga beslut.
-- [ ] Kontrollera att `git status` är rent.
-
-**Kort mall att fylla i för nästa uppdrag:**
-
-| Fil | Funktion | Ansvarig | Granskare | Status |
-|---|---|---|---|---|
-| `fil.c` | `funktion()` | – | – | Planerad |
-
-**Testresultat:** _Fyll i efter test._  
-**Beslut/anteckningar:** _Fyll i vid behov._
-
-</details>
+**Beslut/anteckningar:** Gruppen genomförde övningarna i turordning och samordnade när nästa person kunde merga.
 
 ---
 
@@ -142,8 +80,8 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 | Fil | Funktion | Ansvarig | Granskare | Status |
 |---|---|---|---|---|
 | `matlogg_lagg_till.c` | `lagg_till_matning()` | Dalila | – | Planerad |
-| `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Ej fördelad | – | Planerad |
-| `matlogg_skriv.c` | `skriv_matlogg()` | Ej fördelad | – | Planerad |
+| `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Aktham | – | Planerad |
+| `matlogg_skriv.c` | `skriv_matlogg()` | Oscar | – | Planerad |
 | `matlogg_statistik.c` | `berakna_loggstatistik()` | Sabine | – | Planerad |
 | `matlogg_kopiera.c` | `kopiera_matlogg()` | Elma | – | Planerad |
 | `matlogg_frigor.c` | `frigor_matlogg()` | Sabine | – | Planerad |
@@ -195,6 +133,8 @@ Filerna ligger i projektets rot. Filer för Uppdrag 3 och 4 läggs till när de 
 ```text
 Group_project/
 ├── README.md
+├── WORKFLOW.md
+├── Makefile
 ├── .gitignore
 ├── main.c
 ├── verktyg.h
@@ -222,6 +162,8 @@ Group_project/
 - `verktyg.h` – funktionsdeklarationer.
 - `*.c` – funktionernas implementationer.
 - `README.md` – planering, ansvar, test och dokumentation.
+- `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
+- `Makefile` – automatiserad byggning och rensning av programmet.
 - `.gitignore` – filer som inte ska sparas i Git, till exempel kompilerade program.
 
 ---
@@ -254,3 +196,21 @@ gcc -Wall -Wextra -Wpedantic -std=c17 main.c temperatur.c geometri.c multiplikat
 **Linux / macOS:** använd samma GCC-kommando men skriv `-o verktygslada` och starta med `./verktygslada`.
 
 > Om ett uppdrag fortfarande utvecklas kan hela programmet behöva vänta på att alla funktioner är klara innan det går att bygga.
+
+**Uppdrag 5 – Bygg med Makefile (Windows / PowerShell):**
+
+```powershell
+mingw32-make
+.\verktygslada.exe
+mingw32-make clean
+```
+
+**Linux / macOS (med Make):**
+
+```bash
+make
+./verktygslada
+make clean
+```
+
+> Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
