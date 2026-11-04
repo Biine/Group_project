@@ -312,7 +312,7 @@ int main(void)
         case 24:
         {
             char filnamn[100];
-            pritnf("Filnamn att lasa fran: ");
+            printf("Filnamn att lasa fran: ");
             scanf("%99s", filnamn);
             free(sensorregister);
             sensorregister = lasa_sensorregister(filnamn, &sensorregister_antal);
