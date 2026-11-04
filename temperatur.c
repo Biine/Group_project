@@ -2,8 +2,8 @@
 
 double celsius_till_fahrenheit(double celsius)
 {
-    // konvertera Celsius till Fahrenheit
-    double farenheit = (celsius * 1.8) + 32.0;
+    // Omvandlar temperaturen fran Celsius till Fahrenheit
+    double farenheit = celsius * 9.0 / 5.0 + 32.0;
     return farenheit;
 }
 
