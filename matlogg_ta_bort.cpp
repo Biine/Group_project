@@ -24,7 +24,7 @@ double *ta_bort_senaste_matning(double *logg, int *antal)
     }
 
     // Minska den allokerade storleken med en matning.
-    double *ny_logg = realloc(
+    double *ny_logg = (double *) realloc(
         logg,
         (*antal - 1) * sizeof(*logg)
     );
