@@ -12,6 +12,44 @@ Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskni
 
 ---
 
+## Uppdrag 6 – Verktygslådan blir C++
+
+*Övergång från C till C++ med samma funktionalitet och 24 menyval.*
+
+### Planering och ansvar
+
+*Fördelningen i Del 2 följer ansvaret för modulerna i Uppdrag 1 och 2. Gruppen bekräftar fördelningen och utser granskare innan arbetet mergas.*
+
+| Del | Fil / modul | Funktion / uppgift | Ansvarig | Granskare | Status |
+|---|---|---|---|---|---|
+| 1 | `*.cpp`, `main.cpp`, `Makefile`, `verktyg.h` | Gemensam övergång till C++20 | Sabine (förberett), gruppen (kontroll) | – | Förberedd, byggtest klar |
+| 2 | `temperatur.cpp`, `main.cpp` | Menyval 1 och 7, `std::cout`/`std::cin` | Elma | – | Planerad |
+| 2 | `geometri.cpp`, `main.cpp`, `verktyg.h` | Menyval 2 och 8, `storst_rektangel()` med referenser | Dalila | – | Planerad |
+| 2 | `multiplikation.cpp`, `main.cpp` | Menyval 3 och 9, `std::cout`/`std::cin` | Aktham | – | Planerad |
+| 2 | `primtal.cpp`, `main.cpp` | Menyval 4 och 10, `std::cout`/`std::cin` | Oscar | – | Planerad |
+| 2 | `fizzbuzz.cpp`, `main.cpp` | Menyval 5 och 11, `std::cout`/`std::cin` | Dalila | – | Planerad |
+| 2 | `kalkylator.cpp`, `main.cpp`, `verktyg.h` | Menyval 6 och 12, `byt_plats()` med referenser | Sabine | – | Planerad |
+
+### Genomförande
+
+**Del 1 – Gemensam konvertering:** Sabine har förberett övergången. Källfilerna har ändrats från `.c` till `.cpp` och `Makefile` använder `g++` med `-std=c++20`. `verktyg.h` behåller ändelsen `.h`. `malloc()` och `realloc()` har explicita typkonverteringar där det behövs. `main.cpp` använder `std::cin` för menyvalet och inläsning i menyval 13–24; `printf()` finns kvar i utskrifterna under övergången.
+
+**Del 2 – Individuellt arbete:** Varje medlem uppdaterar sina menyval från Uppdrag 1 och 2 på en egen branch. Menyval 1–12 ska använda `std::cout` och `std::cin`. `storst_rektangel()` och `byt_plats()` ska ta referensparametrar i både `.cpp`-fil och `verktyg.h`. Arbetet testas och mergas till `main` en person i taget.
+
+### Testresultat
+
+*Kontrollerat mot den uppladdade projektversionen från 4 november 2026:*
+
+- [x] `g++` bygger källfilerna med `-Wall -Wextra -Wpedantic -std=c++20` utan varningar.
+- [x] C++-filändelserna och `Makefile` fungerar tillsammans.
+- [ ] Menyval 1–12 är omskrivna till `std::cout` och `std::cin`.
+- [ ] `storst_rektangel()` och `byt_plats()` använder referenser.
+- [ ] Alla 24 menyval är funktionstestade efter Del 2.
+
+**Beslut/anteckningar:** Del 1 är förberedd av Sabine. Ansvariga i Del 2 är föreslagna utifrån tidigare uppdrag; gruppen bekräftar dem. Status för individuella uppgifter uppdateras efter test och merge. Se [Bygg och kör](#bygg-och-kör) för aktuella bygg- och körkommandon.
+
+---
+
 ## Uppdrag 5 – Makefile och Merge Conflicts
 
 *Automatiserad kompilering och övning i att skapa och lösa merge conflicts med Git.*
