@@ -65,9 +65,9 @@ int main(void)
         case 2:
         {
             double bredd, hojd;
-            printf("Ange bredd och hojd: ");
-            scanf("%lf %lf", &bredd, &hojd);
-            printf("Arean ar %.2f\n", rektangelarea(bredd, hojd));
+            std::cout << "Ange bredd och hojd: ";
+            std::cin >> bredd >> hojd;
+            std::cout << "Arean ar: " << rektangelarea(bredd,hojd) << std::endl;
             break;
         }
 
@@ -99,8 +99,8 @@ int main(void)
         case 5:
         {
             int fran, till;
-            printf("Ange start och slut (t.ex. 1 20): ");
-            scanf("%d %d", &fran, &till);
+            std::cout <<"Ange start och slut (t.ex. 1 20): ";
+            std::cin >> fran >> till;
             skriv_fizzbuzz(fran, till);
             break;
         }
@@ -143,16 +143,16 @@ int main(void)
             double storsta_area;
             int index;
 
-            printf("Hur manga rektanglar vill du jamfora (max 20)? ");
-            scanf("%d", &antal);
+            std::cout <<"Hur manga rektanglar vill du jamfora (max 20)?" << "\n";
+            std::cin >> antal;
             for (int i = 0; i < antal; i++)
             {
-                printf("Rektangel %d, bredd och hojd: ", i + 1);
-                scanf("%lf %lf", &bredder[i], &hojder[i]);
+                std::cout << "Rektangel " << i+1 << ", bredd och hojd: ";
+                std::cin >> bredder[i] >> hojder[i];
             }
 
-            storst_rektangel(bredder, hojder, antal, &storsta_area, &index);
-            printf("Storst area ar %.2f, rektangel nummer %d\n", storsta_area, index);
+            storst_rektangel(bredder, hojder, antal, storsta_area, index);
+            std::cout << "Storst area ar: " << storsta_area << std::fixed << std::setprecision(2) << " ,rektangel nummer: " << index+1;
             break;
         }
         case 9:
@@ -194,10 +194,10 @@ int main(void)
             int fran, till;
             char sammanfattning[100];
 
-            printf("Ange start och slut (t.ex. 1 20): ");
-            scanf("%d %d", &fran, &till);
+            std::cout << "Ange start och slut (t.ex. 1 20): ";
+            std::cin >> fran >> till;
             fizzbuzz_sammanfattning(fran, till, sammanfattning);
-            printf("%s\n", sammanfattning);
+            std::cout << sammanfattning << std::endl;
             break;
         }
 
