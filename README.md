@@ -12,6 +12,50 @@ Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskni
 
 ---
 
+## Uppdrag 7 – Gruppens första klass: Sensor
+
+*Objektorienterad programmering i C++20. En ny Sensor-typ med konstruktorer, destruktor och sex medlemsfunktioner. Menyval 25–30.*
+
+### Planering och ansvar
+
+*Gruppen förbereder README, de gemensamma klassfilerna och Makefile samt föreslår fördelningen nedan. Gruppen bekräftar ansvariga och utser granskare innan individuella ändringar mergas. Uppgiften är planerad, inte genomförd.*
+
+| Del | Fil / modul | Funktion / uppgift | Ansvarig | Granskare | Status |
+|---|---|---|---|---|---|
+| 1 | `sensorobjekt_klass.h`, `sensorobjekt_klass.cpp` | Sensor-typ, två konstruktorer och destruktor | Aktham (förbereder), gruppen (kontroll) | – | Planerad |
+| 1 | `main.cpp`, `Makefile` | Tre Sensor-objekt, menyval 25–30 och byggkällor | Gruppen (förbereder) | – | Planerad |
+| 2 | `sensorobjekt_uppdatera.cpp` | `uppdateraVarde(double nyttVarde)` | Aktham | – | Planerad |
+| 2 | `sensorobjekt_jamfor.cpp` | `harHogreVarde(const Sensor &annan) const` | Aktham | – | Planerad |
+| 2 | `sensorobjekt_nollstall.cpp` | `nollstallRakning()` | Oscar | – | Planerad |
+| 2 | `sensorobjekt_grans.cpp` | `arInomGrans(double min, double max) const` | Dalila | – | Planerad |
+| 2 | `sensorobjekt_bytnamn.cpp` | `bytNamn(const char *nyttNamn)` | Elma | – | Planerad |
+| 2 | `sensorobjekt_skriv.cpp` | `skrivUt() const` | Sabine | – | Planerad |
+
+### Genomförande
+
+**Del 1 – Grundstruktur**
+
+Aktham har skapat de gemensamma grundfilerna `sensorobjekt_klass.h` och `sensorobjekt_klass.cpp` samt förberett README.
+
+**Del 2 – Individuellt arbete**
+
+Arbetsfördelningen är bekräftad. Varje gruppmedlem ansvarar själv för **hela implementationen av sina tilldelade funktioner**, inklusive:
+
+1. Implementera funktionen i sin egen `.cpp`-fil.
+2. Lägga till tillhörande menyval och kod i `main.cpp`.
+3. Uppdatera `sensorobjekt_klass.h` vid behov.
+4. Lägga till sin källfil i `Makefile`.
+5. Bygga och testa sina ändringar.
+6. Pusha sin branch och skapa en PR för granskning.
+
+Varje medlem arbetar i en egen branch. PR:erna granskas och mergas en i taget.
+
+### Beslut/anteckningar
+
+Arbetsfördelningen är bekräftad. Aktham ansvarar för grundfilerna och sina två funktioner. Övriga gruppmedlemmar ansvarar för sina respektive funktioner och alla tillhörande ändringar.
+
+---
+
 ## Uppdrag 6 – Verktygslådan blir C++
 
 *Övergång från C till C++ med samma funktionalitet och 24 menyval.*
@@ -166,7 +210,7 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Filer för Uppdrag 3 och 4 läggs till när de är klara.
+Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Nya filer för Uppdrag 7 är markerade med `(U7, planerad)`.
 
 ```text
 Group_project/
@@ -174,31 +218,41 @@ Group_project/
 ├── WORKFLOW.md
 ├── Makefile
 ├── .gitignore
-├── main.c
+├── main.cpp
 ├── verktyg.h
-├── temperatur.c
-├── geometri.c
-├── multiplikation.c
-├── primtal.c
-├── fizzbuzz.c
-├── kalkylator.c
-├── matlogg_lagg_till.c
-├── matlogg_ta_bort.c
-├── matlogg_skriv.c
-├── matlogg_statistik.c
-├── matlogg_kopiera.c
-├── matlogg_frigor.c
-├── sensor_lagg_till.c
-├── sensor_skriv.c
-├── sensor_medelvarde.c
-├── sensor_hitta.c
-├── sensor_spara.c
-└── sensor_lasa.c
+├── temperatur.cpp
+├── geometri.cpp
+├── multiplikation.cpp
+├── primtal.cpp
+├── fizzbuzz.cpp
+├── kalkylator.cpp
+├── matlogg_lagg_till.cpp
+├── matlogg_ta_bort.cpp
+├── matlogg_skriv.cpp
+├── matlogg_statistik.cpp
+├── matlogg_kopiera.cpp
+├── matlogg_frigor.cpp
+├── sensor_lagg_till.cpp
+├── sensor_skriv.cpp
+├── sensor_medelvarde.cpp
+├── sensor_hitta.cpp
+├── sensor_spara.cpp
+├── sensor_lasa.cpp
+├── sensorobjekt_klass.h
+├── sensorobjekt_klass.cpp
+├── sensorobjekt_uppdatera.cpp
+├── sensorobjekt_nollstall.cpp
+├── sensorobjekt_grans.cpp
+├── sensorobjekt_bytnamn.cpp
+├── sensorobjekt_skriv.cpp
+└── sensorobjekt_jamfor.cpp
 ```
 
-- `main.c` – programmets meny och anrop till funktionerna.
+- `main.cpp` – programmets meny och anrop till funktionerna.
 - `verktyg.h` – funktionsdeklarationer.
-- `*.c` – funktionernas implementationer.
+- `*.cpp` – funktionernas implementationer.
+- `sensorobjekt_klass.h` – Sensor-typens attribut och medlemsfunktioner.
+- `sensorobjekt_klass.cpp` – Sensor-typens konstruktorer och destruktor.
 - `README.md` – planering, ansvar, test och dokumentation.
 - `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
 - `Makefile` – automatiserad byggning och rensning av programmet.
@@ -252,3 +306,19 @@ make clean
 ```
 
 > Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
+
+**Uppdrag 6–7 – C++20 med Makefile (Windows / PowerShell):**
+
+```powershell
+mingw32-make
+.\verktygslada.exe
+```
+
+**Linux / macOS:**
+
+```bash
+make
+./verktygslada
+```
+
+> Bekräfta programmets faktiska filnamn i `Makefile`. Uppdrag 7 kräver att `KALLOR` innehåller `sensorobjekt_klass.cpp` och de sex medlemsfunktionsfilerna innan slutversionen byggs. Använd `g++` med `-std=c++20`; behåll övriga befintliga källfiler.
