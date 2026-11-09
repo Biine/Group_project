@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "verktyg.h"
+#include "sensorobjekt_klass.h"
 
 static void skriv_meny(void)
 {
@@ -31,6 +32,8 @@ static void skriv_meny(void)
     printf("22. Hitta en sensor via namn\n");
     printf("23. Spara sensorregistret till fil\n");
     printf("24. Las in sensorregistret fran fil\n");
+    printf("26. Uppdatera en sensors varde\n");
+    printf("30. Jamfor tva sensorer\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -42,6 +45,11 @@ int main(void)
     int matlogg_antal = 0;
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
+    Sensor sensorer[3] = {
+        Sensor("Temp-ute", 18.5),
+        Sensor("Temp-inne", 21.0),
+        Sensor("Luftfuktighet", 45.0)
+    };
     std::cout << std::fixed << std::setprecision(2);
     setvbuf(stdout, NULL, _IONBF, 0);
 
@@ -322,6 +330,30 @@ int main(void)
             free(sensorregister);
             sensorregister = lasa_sensorregister(filnamn, &sensorregister_antal);
             printf("Laste in %d post(er) fran %s.\n", sensorregister_antal, filnamn);
+            break;
+        }
+
+        case 26: {
+            int index;
+            double nyttVarde;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Nytt varde: ";
+            std::cin >> nyttVarde;
+            sensorer[index].uppdateraVarde(nyttVarde);
+            //sensorer[index].skrivUt();
+            break;
+        }
+
+        case 30: {
+            int index1, index2;
+            std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
+            std::cin >> index1 >> index2;
+            if (sensorer[index1].harHogreVarde(sensorer[index2])) {
+                std::cout << "Sensor " << index1 << " har ett hogre varde an sensor " << index2 << ".\n";
+            } else {
+                std::cout << "Sensor " << index1 << " har inte ett hogre varde an sensor " << index2 << ".\n";
+            }
             break;
         }
 
