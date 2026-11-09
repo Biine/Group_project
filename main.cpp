@@ -345,6 +345,18 @@ int main(void)
             break;
         }
 
+        case 29: {
+            int index;
+            char nyttNamn[50];
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Nytt namn (utan mellanslag): ";
+            std::cin >> std::setw(50) >> nyttNamn;
+            sensorer[index].bytNamn(nyttNamn);
+            sensorer[index].skrivUt();
+            break;
+        }
+
         case 30: {
             int index1, index2;
             std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
