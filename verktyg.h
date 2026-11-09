@@ -15,7 +15,7 @@ int ar_primtal(int tal);
 void skriv_fizzbuzz(int fran, int till);
 
 double berakna(double a, double b, char operatortecken);
-void byt_plats(double *a, double *b);
+void byt_plats(double &a, double &b);
 int raknar_primtal_i_array(int tal[], int antal);
 void skriv_flera_tabeller(int tal[], int antal);
 void storst_rektangel(double bredder[], double hojder[], int antal, double& storsta_area_ut, int& index_ut);
