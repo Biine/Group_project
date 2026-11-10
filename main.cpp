@@ -35,6 +35,10 @@ static void skriv_meny(void)
     printf("25. Visa alla sensorer (sensorobjekt)\n");
     printf("26. Uppdatera en sensors varde\n");
     printf("30. Jamfor tva sensorer\n");
+    
+    printf("31. Hamta information om en sensor (getters)\n");
+    printf("32. Satt antal matningar direkt (testar validering)\n");
+    printf("33. Kontrollera om en sensor ar giltig\n");
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -354,6 +358,42 @@ int main(void)
                 std::cout << "Sensor " << index1 << " har ett hogre varde an sensor " << index2 << ".\n";
             } else {
                 std::cout << "Sensor " << index1 << " har inte ett hogre varde an sensor " << index2 << ".\n";
+            }
+            break;
+        }
+
+
+        case 31: {
+            int index;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Namn: " << sensorer[index].hamtaNamn() << "\n";
+            std::cout << "Senaste varde: " << sensorer[index].hamtaSenasteVarde() << "\n";
+            std::cout << "Antal matningar: " << sensorer[index].hamtaAntalMatningar() << "\n";
+            break;
+        }
+        case 32: {
+            int index, nyttAntal;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Nytt antal matningar: ";
+            std::cin >> nyttAntal;
+            if (sensorer[index].sattAntalMatningar(nyttAntal)) {
+                std::cout << "Antal matningar uppdaterat.\n";
+            } else {
+                std::cout << "Ogiltigt antal -- ett negativt antal accepteras inte.\n";
+            }
+            sensorer[index].skrivUt();
+            break;
+        }
+        case 33: {
+            int index; 
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            if (sensorer[index].arGiltig()) {
+                std::cout << "Sensorn ar giltig.\n";
+            } else {
+                std::cout << "Sensorn ar INTE giltig.\n";
             }
             break;
         }
