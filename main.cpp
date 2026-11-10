@@ -33,6 +33,7 @@ static void skriv_meny(void)
     printf("23. Spara sensorregistret till fil\n");
     printf("24. Las in sensorregistret fran fil\n");
     printf("26. Uppdatera en sensors varde\n");
+	printf(”29. Byt namn pa en sensor\n”);
     printf("30. Jamfor tva sensorer\n");
     printf("0. Avsluta\n");
     printf("Val: ");
