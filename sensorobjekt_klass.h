@@ -1,11 +1,13 @@
 #ifndef SENSOROBJEKT_KLASS_H
 #define SENSOROBJEKT_KLASS_H
 
-struct Sensor {
+class Sensor {
+  private:  
     char namn[50];
     double senasteVarde;
     int antalMatningar;
 
+  public:
     // Constructors
     Sensor();
     Sensor(const char* sensornamn, double startvarde);
