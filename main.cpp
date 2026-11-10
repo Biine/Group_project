@@ -34,6 +34,7 @@ static void skriv_meny(void)
     printf("24. Las in sensorregistret fran fil\n");
     printf("25. Visa alla sensorer (sensorobjekt)\n");
     printf("26. Uppdatera en sensors varde\n");
+	printf("29. Byt namn pa en sensor\n");
     printf("30. Jamfor tva sensorer\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -343,6 +344,18 @@ int main(void)
             std::cin >> nyttVarde;
             sensorer[index].uppdateraVarde(nyttVarde);
             //sensorer[index].skrivUt();
+            break;
+        }
+
+        case 29: {
+            int index;
+            char nyttNamn[50];
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Nytt namn (utan mellanslag): ";
+            std::cin >> std::setw(50) >> nyttNamn;
+            sensorer[index].bytNamn(nyttNamn);
+            sensorer[index].skrivUt();
             break;
         }
 
