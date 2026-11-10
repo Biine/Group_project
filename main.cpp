@@ -32,6 +32,7 @@ static void skriv_meny(void)
     printf("22. Hitta en sensor via namn\n");
     printf("23. Spara sensorregistret till fil\n");
     printf("24. Las in sensorregistret fran fil\n");
+    printf("25. Visa alla sensorer (sensorobjekt)\n");
     printf("26. Uppdatera en sensors varde\n");
     printf("30. Jamfor tva sensorer\n");
     printf("0. Avsluta\n");
@@ -356,7 +357,12 @@ int main(void)
             }
             break;
         }
-
+        case 25:
+            for (int i = 0; i < 3; i++) {
+            std::cout << i << ": ";
+            sensorer[i].skrivUt();
+        }   
+            break;
         case 0:
             if (matlogg != NULL)
             {

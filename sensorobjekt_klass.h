@@ -16,6 +16,7 @@ struct Sensor {
     // Member functions
     void uppdateraVarde(double nyttVarde);
     bool harHogreVarde(const Sensor& annan) const;
+    void skrivUt() const;
 };
 
 #endif
