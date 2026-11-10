@@ -19,6 +19,17 @@ class Sensor {
     void uppdateraVarde(double nyttVarde);
     bool harHogreVarde(const Sensor& annan) const;
     void skrivUt() const;
+
+
+
+
+
+
+    const char *hamtaNamn() const;
+    double hamtaSenasteVarde() const;
+    int hamtaAntalMatningar() const;
+    bool sattAntalMatningar(int nyttAntal);
+    bool arGiltig() const;
 };
 
 #endif
