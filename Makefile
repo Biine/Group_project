@@ -5,7 +5,10 @@ matlogg_lagg_till.cpp matlogg_ta_bort.cpp skriv_matlogg.cpp matlogg_statistik.cp
 sensor_lagg_till.cpp sensor_skriv.cpp sensor_medelvarde.cpp sensor_hitta.cpp sensor_spara.cpp sensor_lasa.cpp \
 sensorobjekt_klass.cpp sensorobjekt_uppdatera.cpp sensorobjekt_jamfor.cpp sensorobjekt_skriv.cpp
 
-		
+
+sensorobjekt_hamtanamn.cpp sensorobjekt_hamtavarde.cpp \
+sensorobjekt_hamtaantal.cpp sensorobjekt_sattantal.cpp \
+sensorobjekt_giltig.cpp
 OBJEKT = $(KALLOR:.cpp=.o)
 
 verktygslada: $(OBJEKT)
