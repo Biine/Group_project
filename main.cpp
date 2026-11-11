@@ -32,6 +32,7 @@ static void skriv_meny(void)
     printf("22. Hitta en sensor via namn\n");
     printf("23. Spara sensorregistret till fil\n");
     printf("24. Las in sensorregistret fran fil\n");
+    printf("25. Visa alla sensorer (sensorobjekt)\n");
     printf("26. Uppdatera en sensors varde\n");
     printf("28. Kontrollera om en sensor ar inom en grans\n");
     printf("29. Byt namn pa en sensor\n");
@@ -339,8 +340,8 @@ int main(void)
             {
                 std::cout << i << ": ";
                 sensorer[i].skrivUt();
-                break;
             }
+              break;
 
         case 26:
         {
@@ -374,27 +375,19 @@ int main(void)
             break;
         }
 
-        case 29:
-        {
+        case 29: {
             int index;
-            double min, max;
+            char nyttNamn[50];
             std::cout << "Vilken sensor (0-2)? ";
             std::cin >> index;
-            std::cout << "Undre och ovre grans: ";
-            std::cin >> min >> max;
-            if (sensorer[index].arInomGrans(min, max))
-            {
-                std::cout << "Ja, senaste vardet ligger inom gransen.\n";
-            }
-            else
-            {
-                std::cout << "Nej, senaste vardet ligger utanfor gransen.\n";
-            }
+            std::cout << "Nytt namn (utan mellanslag): ";
+            std::cin >> std::setw(50) >> nyttNamn;
+            sensorer[index].bytNamn(nyttNamn);
+            sensorer[index].skrivUt();
             break;
         }
 
-        case 30:
-        {
+        case 30: {
             int index1, index2;
             std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
             std::cin >> index1 >> index2;
@@ -408,7 +401,7 @@ int main(void)
             }
             break;
         }
-
+        
         case 0:
             if (matlogg != NULL)
             {
