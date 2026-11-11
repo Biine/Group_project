@@ -352,7 +352,7 @@ int main(void)
             std::cout << "Nytt varde: ";
             std::cin >> nyttVarde;
             sensorer[index].uppdateraVarde(nyttVarde);
-            // sensorer[index].skrivUt();
+            sensorer[index].skrivUt();
             break;
         }
 
