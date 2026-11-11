@@ -17,6 +17,8 @@ struct Sensor {
     void uppdateraVarde(double nyttVarde);
     bool arInomGrans(double min, double max) const;
     bool harHogreVarde(const Sensor& annan) const;
+    void bytNamn(const char *nyttNamn);
+    void skrivUt() const;
 };
 
 #endif

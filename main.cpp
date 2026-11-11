@@ -34,6 +34,7 @@ static void skriv_meny(void)
     printf("24. Las in sensorregistret fran fil\n");
     printf("26. Uppdatera en sensors varde\n");
     printf("28. Kontrollera om en sensor ar inom en grans\n");
+    printf("29. Byt namn pa en sensor\n");
     printf("30. Jamfor tva sensorer\n");
     printf("0. Avsluta\n");
     printf("Val: ");
@@ -333,6 +334,14 @@ int main(void)
             break;
         }
 
+        case 25:
+            for (int i = 0; i < 3; i++)
+            {
+                std::cout << i << ": ";
+                sensorer[i].skrivUt();
+                break;
+            }
+
         case 26:
         {
             int index;
@@ -347,6 +356,25 @@ int main(void)
         }
 
         case 28:
+        {
+            int index;
+            double min, max;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Undre och ovre grans: ";
+            std::cin >> min >> max;
+            if (sensorer[index].arInomGrans(min, max))
+            {
+                std::cout << "Ja, senaste vardet ligger inom gransen.\n";
+            }
+            else
+            {
+                std::cout << "Nej, senaste vardet ligger utanfor gransen.\n";
+            }
+            break;
+        }
+
+        case 29:
         {
             int index;
             double min, max;
