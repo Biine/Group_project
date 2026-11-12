@@ -12,6 +12,68 @@ Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskni
 
 ---
 
+## Uppdrag 8 – Sensor kapslas in
+
+*Inkapsling i C++20: `private`, `public`, getters, setters och validering. Menyval 31–33 läggs till och menyval 29 uppdateras.*
+
+### Syfte och mål
+
+I Uppdrag 8 vidareutvecklas `Sensor` från Uppdrag 7. Sensor ändras från `struct` med publika attribut till `class` med privata attribut. Klassen ska själv kunna skydda sina data mot ogiltiga värden.
+
+Efter uppdraget ska gruppen kunna använda inkapsling, skapa getters och validerande setters samt förklara varför det är klassens ansvar att behålla ett giltigt tillstånd.
+
+### Del 1 – Gemensam förberedelse
+
+**Sabine har förberett den gemensamma grundstrukturen för Uppdrag 8.** Förberedelsen omfattar följande delar, som gruppen kontrollerar gemensamt:
+
+**Uppdaterade filer:** `sensorobjekt_klass.h`, `main.cpp`, `Makefile` och `sensorobjekt_bytnamn.cpp`.
+- Gruppen kontrollerar att de tidigare funktionerna från Uppdrag 7 behålls.
+
+**Observera:** Den gemensamma grundstrukturen kan behöva de individuella funktionerna från Del 2 innan hela projektet går att bygga och länka utan fel.
+
+### Del 2 – Individuellt arbete och ansvarsfördelning
+
+*Arbetsfördelningen är överenskommen i gruppen. Status för individuell implementation och test uppdateras när respektive arbete är granskat.*
+
+| Ansvarig | Fil | Medlemsfunktion / ansvar | Menyval | Granskare | Status |
+|---|---|---|---|---|---|
+| Sabine | `sensorobjekt_bytnamn.cpp` | Uppdatera `bytNamn()` till `bool`; avvisa tomt namn utan att ändra det befintliga namnet | 29 | – | Planerad |
+| Sabine | `sensorobjekt_hamtanamn.cpp` | Implementera `hamtaNamn() const`, som läser och returnerar sensorns namn | 31 | – | Planerad |
+| Elma | `sensorobjekt_hamtavarde.cpp` | Implementera `hamtaSenasteVarde() const`, som returnerar senaste mätvärdet | 31 | – | Planerad |
+| Dalila | `sensorobjekt_hamtaantal.cpp` | Implementera `hamtaAntalMatningar() const`, som returnerar antal mätningar | 31 | – | Planerad |
+| Oscar | `sensorobjekt_sattantal.cpp` | Implementera `sattAntalMatningar(int nyttAntal)`; avvisa negativa tal och lämna tidigare värde oförändrat | 32 | – | Planerad |
+| Aktham | `sensorobjekt_giltig.cpp` | Implementera `arGiltig() const`; kontrollera att namnet inte är tomt och att antal mätningar är minst noll | 33 | – | Planerad |
+
+**Varje medlem ansvarar för att:**
+
+1. Hämta senaste `main` och arbeta på en egen Git-branch.
+2. Implementera sin tilldelade medlemsfunktion i rätt `.cpp`-fil.
+3. Kontrollera att deklarationen i `sensorobjekt_klass.h` överensstämmer med implementationen.
+4. Kontrollera att filen finns med i `Makefile` och att rätt menyval finns i `main.cpp`.
+5. Testa sin funktion och, när alla beroende funktioner finns, bygga hela programmet.
+6. Committa, pusha och skapa en Pull Request (PR) för granskning.
+7. Åtgärda eventuella kommentarer och samordna merge med gruppen.
+
+PR:erna granskas och mergas en i taget enligt [WORKFLOW.md](WORKFLOW.md). Efter varje merge hämtar nästa person senaste `main` innan den egna branchen uppdateras.
+
+Samtliga filer ligger i projektets rot och är även upptagna i avsnittet **Filstruktur** nedan.
+
+### Bygg och test
+
+När samtliga funktioner är implementerade och mergade kör gruppen:
+
+```bash
+make clean
+make
+./verktygslada
+```
+
+På Windows/PowerShell används motsvarande Make-kommando och `./verktygslada.exe` (eller `.\verktygslada.exe`) beroende på hur programmets körbara fil byggs.
+
+**Beslut/anteckningar:** Sabine har förberett Del 1. Varje medlem ansvarar för sin tilldelade funktion i Del 2. Teststatus, granskare och färdigställande dokumenteras när de är verifierade.
+
+---
+
 ## Uppdrag 7 – Gruppens första klass: Sensor
 
 *Objektorienterad programmering i C++20. En ny Sensor-typ med konstruktorer, destruktor och sex medlemsfunktioner. Menyval 25–30.*
@@ -210,7 +272,7 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Nya filer för Uppdrag 7 är markerade med `(U7, planerad)`.
+Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. De fem nya medlemsfunktionsfilerna för Uppdrag 8 är planerade tills de har lagts till i repositoryt.
 
 ```text
 Group_project/
@@ -245,7 +307,12 @@ Group_project/
 ├── sensorobjekt_grans.cpp
 ├── sensorobjekt_bytnamn.cpp
 ├── sensorobjekt_skriv.cpp
-└── sensorobjekt_jamfor.cpp
+├── sensorobjekt_jamfor.cpp
+├── sensorobjekt_hamtanamn.cpp     # Uppdrag 8, planerad
+├── sensorobjekt_hamtavarde.cpp    # Uppdrag 8, planerad
+├── sensorobjekt_hamtaantal.cpp    # Uppdrag 8, planerad
+├── sensorobjekt_sattantal.cpp     # Uppdrag 8, planerad
+└── sensorobjekt_giltig.cpp        # Uppdrag 8, planerad
 ```
 
 - `main.cpp` – programmets meny och anrop till funktionerna.
@@ -253,6 +320,9 @@ Group_project/
 - `*.cpp` – funktionernas implementationer.
 - `sensorobjekt_klass.h` – Sensor-typens attribut och medlemsfunktioner.
 - `sensorobjekt_klass.cpp` – Sensor-typens konstruktorer och destruktor.
+- `sensorobjekt_hamta*.cpp` – getters för namn, senaste värde och antal mätningar (Uppdrag 8).
+- `sensorobjekt_sattantal.cpp` – setter med validering av antal mätningar (Uppdrag 8).
+- `sensorobjekt_giltig.cpp` – kontroll av sensorns giltighet (Uppdrag 8).
 - `README.md` – planering, ansvar, test och dokumentation.
 - `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
 - `Makefile` – automatiserad byggning och rensning av programmet.
@@ -307,7 +377,7 @@ make clean
 
 > Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
 
-**Uppdrag 6–7 – C++20 med Makefile (Windows / PowerShell):**
+**Uppdrag 6–8 – C++20 med Makefile (Windows / PowerShell):**
 
 ```powershell
 mingw32-make
@@ -322,3 +392,5 @@ make
 ```
 
 > Bekräfta programmets faktiska filnamn i `Makefile`. Uppdrag 7 kräver att `KALLOR` innehåller `sensorobjekt_klass.cpp` och de sex medlemsfunktionsfilerna innan slutversionen byggs. Använd `g++` med `-std=c++20`; behåll övriga befintliga källfiler.
+
+> **Uppdrag 8:** Lägg till `sensorobjekt_hamtanamn.cpp`, `sensorobjekt_hamtavarde.cpp`, `sensorobjekt_hamtaantal.cpp`, `sensorobjekt_sattantal.cpp` och `sensorobjekt_giltig.cpp` i `KALLOR` utan att lägga till dubbla poster eller tomma fortsättningsrader. Anpassa byggkommandot till den faktiska `Makefile`-versionen.
