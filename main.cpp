@@ -34,6 +34,9 @@ static void skriv_meny(void)
     printf("24. Las in sensorregistret fran fil\n");
     printf("25. Visa alla sensorer (sensorobjekt)\n");
     printf("26. Uppdatera en sensors varde\n");
+    printf("27. Nollstall en sensors matningsrakning\n");
+    printf("28. Kontrollera om en sensor ar inom en grans\n");
+    printf("29. Byt namn pa en sensor\n");
     printf("30. Jamfor tva sensorer\n");
     
     printf("31. Hamta information om en sensor (getters)\n");
@@ -53,8 +56,7 @@ int main(void)
     Sensor sensorer[3] = {
         Sensor("Temp-ute", 18.5),
         Sensor("Temp-inne", 21.0),
-        Sensor("Luftfuktighet", 45.0)
-    };
+        Sensor("Luftfuktighet", 45.0)};
     std::cout << std::fixed << std::setprecision(2);
     setvbuf(stdout, NULL, _IONBF, 0);
 
@@ -79,7 +81,7 @@ int main(void)
             double bredd, hojd;
             std::cout << "Ange bredd och hojd: ";
             std::cin >> bredd >> hojd;
-            std::cout << "Arean ar: " << rektangelarea(bredd,hojd) << std::endl;
+            std::cout << "Arean ar: " << rektangelarea(bredd, hojd) << std::endl;
             break;
         }
 
@@ -95,15 +97,15 @@ int main(void)
         case 4:
         {
             int tal;
-            printf("Ange ett heltal: ");
-            scanf("%d", &tal);
+            std::cout << "Ange ett heltal: ";
+            std::cin >> tal;
             if (ar_primtal(tal))
             {
-                printf("%d ar ett primtal.\n", tal);
+                std::cout << tal << " ar ett primtal.\n";
             }
             else
             {
-                printf("%d ar inte ett primtal.\n", tal);
+                std::cout << tal << " ar inte ett primtal.\n";
             }
             break;
         }
@@ -111,7 +113,7 @@ int main(void)
         case 5:
         {
             int fran, till;
-            std::cout <<"Ange start och slut (t.ex. 1 20): ";
+            std::cout << "Ange start och slut (t.ex. 1 20): ";
             std::cin >> fran >> till;
             skriv_fizzbuzz(fran, till);
             break;
@@ -121,9 +123,9 @@ int main(void)
         {
             double a, b;
             char operatortecken;
-	    std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
-	    std::cin >> a >> operatortecken >> b;
-	    std::cout << "Resultat: " << berakna(a, b, operatortecken) << "\n";
+            std::cout << "Ange uttryck, t.ex. \"4 + 2\": ";
+            std::cin >> a >> operatortecken >> b;
+            std::cout << "Resultat: " << berakna(a, b, operatortecken) << "\n";
             break;
         }
 
@@ -157,16 +159,16 @@ int main(void)
             double storsta_area;
             int index;
 
-            std::cout <<"Hur manga rektanglar vill du jamfora (max 20)?" << "\n";
+            std::cout << "Hur manga rektanglar vill du jamfora (max 20)?" << "\n";
             std::cin >> antal;
             for (int i = 0; i < antal; i++)
             {
-                std::cout << "Rektangel " << i+1 << ", bredd och hojd: ";
+                std::cout << "Rektangel " << i + 1 << ", bredd och hojd: ";
                 std::cin >> bredder[i] >> hojder[i];
             }
 
             storst_rektangel(bredder, hojder, antal, storsta_area, index);
-            std::cout << "Storst area ar: " << storsta_area << std::fixed << std::setprecision(2) << " ,rektangel nummer: " << index+1;
+            std::cout << "Storst area ar: " << storsta_area << std::fixed << std::setprecision(2) << " ,rektangel nummer: " << index + 1;
             break;
         }
         case 9:
@@ -191,15 +193,15 @@ int main(void)
             int tal[20];
             int antal;
 
-            printf("Hur manga tal vill du kontrollera (max 20)? ");
-            scanf("%d", &antal);
+            std::cout << "Hur manga tal vill du kontrollera (max 20)? ";
+            std::cin >> antal;
             for (int i = 0; i < antal; i++)
             {
-                printf("Tal %d: ", i + 1);
-                scanf("%d", &tal[i]);
+                std::cout << "Tal " << (i + 1) << ": ";
+                std::cin >> tal[i];
             }
 
-            printf("Antal primtal : % d\n", raknar_primtal_i_array(tal, antal));
+            std::cout << "Antal primtal: " << raknar_primtal_i_array(tal, antal) << "\n";
             break;
         }
 
@@ -218,12 +220,12 @@ int main(void)
         case 12:
         {
             double a, b;
-	    std::cout << "Ange tva tal, t.ex. \"3 7\": ";
-	    std::cin >> a >> b;
+            std::cout << "Ange tva tal, t.ex. \"3 7\": ";
+            std::cin >> a >> b;
 
-	    std::cout << "Fore: a = " << a << ", b = " << b << "\n";
+            std::cout << "Fore: a = " << a << ", b = " << b << "\n";
             byt_plats(a, b);
-	    std::cout << "Efter: a = " << a << ", b = " <<  b << "\n";
+            std::cout << "Efter: a = " << a << ", b = " << b << "\n";
             break;
         }
 
@@ -338,7 +340,16 @@ int main(void)
             break;
         }
 
-        case 26: {
+        case 25:
+            for (int i = 0; i < 3; i++)
+            {
+                std::cout << i << ": ";
+                sensorer[i].skrivUt();
+            }
+              break;
+
+        case 26:
+        {
             int index;
             double nyttVarde;
             std::cout << "Vilken sensor (0-2)? ";
@@ -346,7 +357,50 @@ int main(void)
             std::cout << "Nytt varde: ";
             std::cin >> nyttVarde;
             sensorer[index].uppdateraVarde(nyttVarde);
-            //sensorer[index].skrivUt();
+            sensorer[index].skrivUt();
+            break;
+        }
+	
+
+
+
+	case 27: {
+	    int index;
+	    std::cout << "Vilken sensor (0-2)? ";
+	    std::cin >> index;
+	    sensorer[index].nollstallRakning();
+	    sensorer[index].skrivUt();
+	    break;
+	}
+
+        case 28:
+        {
+            int index;
+            double min, max;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Undre och ovre grans: ";
+            std::cin >> min >> max;
+            if (sensorer[index].arInomGrans(min, max))
+            {
+                std::cout << "Ja, senaste vardet ligger inom gransen.\n";
+            }
+            else
+            {
+                std::cout << "Nej, senaste vardet ligger utanfor gransen.\n";
+            }
+            break;
+        }
+
+        case 29: {
+            int index;
+            char nyttNamn[50];
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            std::cout << "Nytt namn (utan mellanslag): ";
+            std::cin >> std::setw(50) >> nyttNamn;
+            sensorer[index].bytNamn(nyttNamn);
+            sensorer[index].skrivUt();
             break;
         }
 
@@ -354,9 +408,12 @@ int main(void)
             int index1, index2;
             std::cout << "Jamfor sensor (0-2) och sensor (0-2): ";
             std::cin >> index1 >> index2;
-            if (sensorer[index1].harHogreVarde(sensorer[index2])) {
+            if (sensorer[index1].harHogreVarde(sensorer[index2]))
+            {
                 std::cout << "Sensor " << index1 << " har ett hogre varde an sensor " << index2 << ".\n";
-            } else {
+            }
+            else
+            {
                 std::cout << "Sensor " << index1 << " har inte ett hogre varde an sensor " << index2 << ".\n";
             }
             break;
@@ -397,12 +454,7 @@ int main(void)
             }
             break;
         }
-        case 25:
-            for (int i = 0; i < 3; i++) {
-            std::cout << i << ": ";
-            sensorer[i].skrivUt();
-        }   
-            break;
+       
         case 0:
             if (matlogg != NULL)
             {

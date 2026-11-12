@@ -17,7 +17,10 @@ class Sensor {
 
     // Member functions
     void uppdateraVarde(double nyttVarde);
+    void nollstallRakning(); 
+    bool arInomGrans(double min, double max) const;
     bool harHogreVarde(const Sensor& annan) const;
+    void bytNamn(const char *nyttNamn);
     void skrivUt() const;
 
 
