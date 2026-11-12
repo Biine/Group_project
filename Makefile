@@ -4,8 +4,6 @@ KALLOR = main.cpp temperatur.cpp geometri.cpp multiplikation.cpp primtal.cpp fiz
 matlogg_lagg_till.cpp matlogg_ta_bort.cpp skriv_matlogg.cpp matlogg_statistik.cpp matlogg_kopiera.cpp matlogg_frigor.cpp \
 sensor_lagg_till.cpp sensor_skriv.cpp sensor_medelvarde.cpp sensor_hitta.cpp sensor_spara.cpp sensor_lasa.cpp \
 sensorobjekt_klass.cpp sensorobjekt_uppdatera.cpp sensorobjekt_jamfor.cpp sensorobjekt_skriv.cpp sensorobjekt_bytnamn.cpp sensorobjekt_grans.cpp sensorobjekt_nollstall.cpp\
-
-
 sensorobjekt_hamtanamn.cpp sensorobjekt_hamtavarde.cpp \
 sensorobjekt_hamtaantal.cpp sensorobjekt_sattantal.cpp \
 sensorobjekt_giltig.cpp
