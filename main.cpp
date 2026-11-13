@@ -360,18 +360,15 @@ int main(void)
             sensorer[index].skrivUt();
             break;
         }
-	
 
-
-
-	case 27: {
-	    int index;
-	    std::cout << "Vilken sensor (0-2)? ";
-	    std::cin >> index;
-	    sensorer[index].nollstallRakning();
-	    sensorer[index].skrivUt();
-	    break;
-	}
+        case 27: {
+            int index;
+            std::cout << "Vilken sensor (0-2)? ";
+            std::cin >> index;
+            sensorer[index].nollstallRakning();
+            sensorer[index].skrivUt();
+            break;
+        }
 
         case 28:
         {
@@ -399,11 +396,11 @@ int main(void)
             std::cin >> index;
             std::cout << "Nytt namn (utan mellanslag): ";
             std::cin >> std::setw(50) >> nyttNamn;
-            if sensorer[index].bytNamn(nyttNamn){
-            sensorer[index].skrivUt();
-	    } else { 
-		std::cout << "Ogiltigt namn -- namnet fick inte bytas. \n";
-	    }  	
+            if (sensorer[index].bytNamn(nyttNamn)){
+                sensorer[index].skrivUt();
+            } else {
+                std::cout << "Ogiltigt namn -- namnet fick inte bytas. \n";
+            }
             break;
         }
 
@@ -422,7 +419,6 @@ int main(void)
             break;
         }
 
-
         case 31: {
             int index;
             std::cout << "Vilken sensor (0-2)? ";
@@ -432,6 +428,7 @@ int main(void)
             std::cout << "Antal matningar: " << sensorer[index].hamtaAntalMatningar() << "\n";
             break;
         }
+
         case 32: {
             int index, nyttAntal;
             std::cout << "Vilken sensor (0-2)? ";
@@ -446,6 +443,7 @@ int main(void)
             sensorer[index].skrivUt();
             break;
         }
+
         case 33: {
             int index; 
             std::cout << "Vilken sensor (0-2)? ";
