@@ -1,14 +1,51 @@
 # Gruppens verktygslåda
 
-Ett gemensamt konsolprogram i C. Vi utvecklar programmet steg för steg och tränar på programmering, Git och samarbete.
+Ett gemensamt konsolprogram i C och C++. Vi utvecklar programmet steg för steg och tränar på programmering, Git och samarbete.
 
 ## Teamet
 
-**Gruppmedlemmar:** Sabine , Elma, Dalila, Oscar och Aktham.
+**Gruppmedlemmar:** Sabine, Elma, Dalila, Oscar och Aktham.
 
 ## Arbetsflöde
 
 Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskning och merge finns i [WORKFLOW.md](WORKFLOW.md).
+
+---
+
+## Uppdrag 9 – Arv och sensorhierarki
+
+I Uppdrag 9 vidareutvecklas `Sensor` från Uppdrag 7–8 till en basklass för tre subklasser: `TemperatureSensor`, `MotionSensor` och `HumiditySensor`. Med `public` arv återanvänds gemensamma attribut och funktioner, medan varje sensortyp får sin egen funktionalitet.
+
+### Del 1 – Gemensam förberedelse
+
+**Ansvarig för förberedelsen: Aktham.** Underlaget granskas gemensamt innan det används i det individuella arbetet.
+
+1. Uppdatera `sensorobjekt_klass.h`: ändra basklassens attribut från `private` till `protected` utan övriga ändringar.
+2. Förbered `temperatursensor_klass.h`, `rorelsesensor_klass.h` och `fuktsensor_klass.h` med arv från `Sensor` och deklarationer för respektive sensortyp.
+3. Förbered `main.cpp` med tre separata sensorobjekt och menyval **34–39**.
+4. Lägg till de sex nya implementationsfilerna i `Makefile`.
+
+### Del 2 – Individuell implementering
+
+*Arbetsfördelningen är överenskommen i gruppen. Status uppdateras efter implementation, test och granskning.*
+
+| Del | Fil | Funktion / uppgift | Ansvarig | Menyval | Granskare | Status |
+|---|---|---|---|---|---|---|
+| 1 | `temperatursensor_konstruktor.cpp` | Implementera konstruktor och temperaturenhet | Aktham | 34 | – | Planerad |
+| 2 | `temperatursensor_fahrenheit.cpp` | Omvandla Celsius till Fahrenheit | Aktham | 35 | – | Planerad |
+| 3 | `rorelsesensor_konstruktor.cpp` | Implementera konstruktor och rörelsestatus | Sabine | 36 | – | Planerad |
+| 4 | `rorelsesensor_larm.cpp` | Implementera rörelselarm | Dalila | 37 | – | Planerad |
+| 5 | `fuktsensor_konstruktor.cpp` | Implementera konstruktor och kritisk fuktgräns | Elma | 38 | – | Planerad |
+| 6 | `fuktsensor_kritisk.cpp` | Kontrollera om fuktnivån är kritisk | Oscar | 39 | – | Planerad |
+
+**Arbetssteg för varje del:**
+
+1. Utgå från den gemensamt granskade Del 1 och arbeta i en separat branch.
+2. Implementera tilldelad funktion i rätt `.cpp`-fil.
+3. Kontrollera att deklarationen i respektive sensortyps headerfil stämmer med implementationen.
+4. Kontrollera motsvarande menyval i `main.cpp` och källfil i `Makefile`.
+5. Testa funktionen och bygg hela programmet när beroende delar finns.
+6. Lämna ändringarna för granskning och samordna integrationen enligt [WORKFLOW.md](WORKFLOW.md).
 
 ---
 
@@ -33,16 +70,16 @@ Efter uppdraget ska gruppen kunna använda inkapsling, skapa getters och valider
 
 ### Del 2 – Individuellt arbete och ansvarsfördelning
 
-*Arbetsfördelningen är överenskommen i gruppen. Status för individuell implementation och test uppdateras när respektive arbete är granskat.*
+*Arbetsfördelningen är överenskommen i gruppen. Uppgifterna redovisas som genomförda; granskare och testresultat dokumenteras separat.*
 
 | Ansvarig | Fil | Medlemsfunktion / ansvar | Menyval | Granskare | Status |
 |---|---|---|---|---|---|
-| Sabine | `sensorobjekt_bytnamn.cpp` | Uppdatera `bytNamn()` till `bool`; avvisa tomt namn utan att ändra det befintliga namnet | 29 | – | Planerad |
-| Sabine | `sensorobjekt_hamtanamn.cpp` | Implementera `hamtaNamn() const`, som läser och returnerar sensorns namn | 31 | – | Planerad |
-| Elma | `sensorobjekt_hamtavarde.cpp` | Implementera `hamtaSenasteVarde() const`, som returnerar senaste mätvärdet | 31 | – | Planerad |
-| Dalila | `sensorobjekt_hamtaantal.cpp` | Implementera `hamtaAntalMatningar() const`, som returnerar antal mätningar | 31 | – | Planerad |
-| Oscar | `sensorobjekt_sattantal.cpp` | Implementera `sattAntalMatningar(int nyttAntal)`; avvisa negativa tal och lämna tidigare värde oförändrat | 32 | – | Planerad |
-| Aktham | `sensorobjekt_giltig.cpp` | Implementera `arGiltig() const`; kontrollera att namnet inte är tomt och att antal mätningar är minst noll | 33 | – | Planerad |
+| Sabine | `sensorobjekt_bytnamn.cpp` | Uppdatera `bytNamn()` till `bool`; avvisa tomt namn utan att ändra det befintliga namnet | 29 | – | Genomförd |
+| Sabine | `sensorobjekt_hamtanamn.cpp` | Implementera `hamtaNamn() const`, som läser och returnerar sensorns namn | 31 | – | Genomförd |
+| Elma | `sensorobjekt_hamtavarde.cpp` | Implementera `hamtaSenasteVarde() const`, som returnerar senaste mätvärdet | 31 | – | Genomförd |
+| Dalila | `sensorobjekt_hamtaantal.cpp` | Implementera `hamtaAntalMatningar() const`, som returnerar antal mätningar | 31 | – | Genomförd |
+| Oscar | `sensorobjekt_sattantal.cpp` | Implementera `sattAntalMatningar(int nyttAntal)`; avvisa negativa tal och lämna tidigare värde oförändrat | 32 | – | Genomförd |
+| Aktham | `sensorobjekt_giltig.cpp` | Implementera `arGiltig() const`; kontrollera att namnet inte är tomt och att antal mätningar är minst noll | 33 | – | Genomförd |
 
 **Varje medlem ansvarar för att:**
 
@@ -80,18 +117,18 @@ På Windows/PowerShell används motsvarande Make-kommando och `./verktygslada.ex
 
 ### Planering och ansvar
 
-*Gruppen förbereder README, de gemensamma klassfilerna och Makefile samt föreslår fördelningen nedan. Gruppen bekräftar ansvariga och utser granskare innan individuella ändringar mergas. Uppgiften är planerad, inte genomförd.*
+*Arbetsfördelningen är bekräftad och uppgifterna redovisas som genomförda. Granskare anges när de är dokumenterade.*
 
 | Del | Fil / modul | Funktion / uppgift | Ansvarig | Granskare | Status |
 |---|---|---|---|---|---|
-| 1 | `sensorobjekt_klass.h`, `sensorobjekt_klass.cpp` | Sensor-typ, två konstruktorer och destruktor | Aktham (förbereder), gruppen (kontroll) | – | Planerad |
-| 1 | `main.cpp`, `Makefile` | Tre Sensor-objekt, menyval 25–30 och byggkällor | Gruppen (förbereder) | – | Planerad |
-| 2 | `sensorobjekt_uppdatera.cpp` | `uppdateraVarde(double nyttVarde)` | Aktham | – | Planerad |
-| 2 | `sensorobjekt_jamfor.cpp` | `harHogreVarde(const Sensor &annan) const` | Aktham | – | Planerad |
-| 2 | `sensorobjekt_nollstall.cpp` | `nollstallRakning()` | Oscar | – | Planerad |
-| 2 | `sensorobjekt_grans.cpp` | `arInomGrans(double min, double max) const` | Dalila | – | Planerad |
-| 2 | `sensorobjekt_bytnamn.cpp` | `bytNamn(const char *nyttNamn)` | Elma | – | Planerad |
-| 2 | `sensorobjekt_skriv.cpp` | `skrivUt() const` | Sabine | – | Planerad |
+| 1 | `sensorobjekt_klass.h`, `sensorobjekt_klass.cpp` | Sensor-typ, två konstruktorer och destruktor | Aktham (förbereder), gruppen (kontroll) | – | Genomförd |
+| 1 | `main.cpp`, `Makefile` | Tre Sensor-objekt, menyval 25–30 och byggkällor | Gruppen (förbereder) | – | Genomförd |
+| 2 | `sensorobjekt_uppdatera.cpp` | `uppdateraVarde(double nyttVarde)` | Aktham | – | Genomförd |
+| 2 | `sensorobjekt_jamfor.cpp` | `harHogreVarde(const Sensor &annan) const` | Aktham | – | Genomförd |
+| 2 | `sensorobjekt_nollstall.cpp` | `nollstallRakning()` | Oscar | – | Genomförd |
+| 2 | `sensorobjekt_grans.cpp` | `arInomGrans(double min, double max) const` | Dalila | – | Genomförd |
+| 2 | `sensorobjekt_bytnamn.cpp` | `bytNamn(const char *nyttNamn)` | Elma | – | Genomförd |
+| 2 | `sensorobjekt_skriv.cpp` | `skrivUt() const` | Sabine | – | Genomförd |
 
 ### Genomförande
 
@@ -124,17 +161,17 @@ Arbetsfördelningen är bekräftad. Aktham ansvarar för grundfilerna och sina t
 
 ### Planering och ansvar
 
-*Fördelningen i Del 2 följer ansvaret för modulerna i Uppdrag 1 och 2. Gruppen bekräftar fördelningen och utser granskare innan arbetet mergas.*
+*Fördelningen i Del 2 följer ansvaret för modulerna i Uppdrag 1 och 2. Uppgifterna redovisas som genomförda; teststatus framgår separat nedan.*
 
 | Del | Fil / modul | Funktion / uppgift | Ansvarig | Granskare | Status |
 |---|---|---|---|---|---|
 | 1 | `*.cpp`, `main.cpp`, `Makefile`, `verktyg.h` | Gemensam övergång till C++20 | Sabine (förberett), gruppen (kontroll) | – | Förberedd, byggtest klar |
-| 2 | `temperatur.cpp`, `main.cpp` | Menyval 1 och 7, `std::cout`/`std::cin` | Elma | – | Planerad |
-| 2 | `geometri.cpp`, `main.cpp`, `verktyg.h` | Menyval 2 och 8, `storst_rektangel()` med referenser | Dalila | – | Planerad |
-| 2 | `multiplikation.cpp`, `main.cpp` | Menyval 3 och 9, `std::cout`/`std::cin` | Aktham | – | Planerad |
-| 2 | `primtal.cpp`, `main.cpp` | Menyval 4 och 10, `std::cout`/`std::cin` | Oscar | – | Planerad |
-| 2 | `fizzbuzz.cpp`, `main.cpp` | Menyval 5 och 11, `std::cout`/`std::cin` | Dalila | – | Planerad |
-| 2 | `kalkylator.cpp`, `main.cpp`, `verktyg.h` | Menyval 6 och 12, `byt_plats()` med referenser | Sabine | – | Planerad |
+| 2 | `temperatur.cpp`, `main.cpp` | Menyval 1 och 7, `std::cout`/`std::cin` | Elma | – | Genomförd |
+| 2 | `geometri.cpp`, `main.cpp`, `verktyg.h` | Menyval 2 och 8, `storst_rektangel()` med referenser | Dalila | – | Genomförd |
+| 2 | `multiplikation.cpp`, `main.cpp` | Menyval 3 och 9, `std::cout`/`std::cin` | Aktham | – | Genomförd |
+| 2 | `primtal.cpp`, `main.cpp` | Menyval 4 och 10, `std::cout`/`std::cin` | Oscar | – | Genomförd |
+| 2 | `fizzbuzz.cpp`, `main.cpp` | Menyval 5 och 11, `std::cout`/`std::cin` | Dalila | – | Genomförd |
+| 2 | `kalkylator.cpp`, `main.cpp`, `verktyg.h` | Menyval 6 och 12, `byt_plats()` med referenser | Sabine | – | Genomförd |
 
 ### Genomförande
 
@@ -198,16 +235,16 @@ I konfliktövningarna skapade deltagarna var sin branch utifrån samma utgångsl
 
 ### Planering och ansvar
 
-*Arbetsfördelning enligt Elmas meddelande. Granskare och testresultat fylls i av gruppen. Status är planerad tills respektive funktion är färdig och testad.*
+*Arbetsfördelning enligt Elmas meddelande. Uppgifterna redovisas som genomförda; granskare och testresultat fylls i av gruppen.*
 
 | Fil | Funktion | Ansvarig | Granskare | Status |
 |---|---|---|---|---|
-| `sensor_lagg_till.c` | `lagg_till_sensormatning()` | Sabine | – | Planerad |
-| `sensor_skriv.c` | `skriv_sensorregister()` | Dalila | – | Planerad |
-| `sensor_medelvarde.c` | `medelvarde_sensorregister()` | Elma | – | Planerad |
-| `sensor_hitta.c` | `hitta_sensor()` | Aktham | – | Planerad |
-| `sensor_spara.c` | `spara_sensorregister()` | Oscar | – | Planerad |
-| `sensor_lasa.c` | `lasa_sensorregister()` | Oscar | – | Planerad |
+| `sensor_lagg_till.c` | `lagg_till_sensormatning()` | Sabine | – | Genomförd |
+| `sensor_skriv.c` | `skriv_sensorregister()` | Dalila | – | Genomförd |
+| `sensor_medelvarde.c` | `medelvarde_sensorregister()` | Elma | – | Genomförd |
+| `sensor_hitta.c` | `hitta_sensor()` | Aktham | – | Genomförd |
+| `sensor_spara.c` | `spara_sensorregister()` | Oscar | – | Genomförd |
+| `sensor_lasa.c` | `lasa_sensorregister()` | Oscar | – | Genomförd |
 
 Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter, spara och läsa in sensormätningar. `main.c` utökas med menyval 19–24 och `verktyg.h` med nödvändiga funktionsdeklarationer. Gruppen samordnar gemensamma ändringar innan individuella branches skapas.
 
@@ -219,16 +256,16 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ### Planering och ansvar
 
-*Fördelningen är inte bekräftad. Gruppen fyller i namn och granskare innan arbetet börjar.*
+*Ansvarsfördelningen redovisas nedan. Uppgifterna markeras som genomförda; granskare dokumenteras separat.*
 
 | Fil | Funktion | Ansvarig | Granskare | Status |
 |---|---|---|---|---|
-| `matlogg_lagg_till.c` | `lagg_till_matning()` | Dalila | – | Planerad |
-| `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Aktham | – | Planerad |
-| `matlogg_skriv.c` | `skriv_matlogg()` | Oscar | – | Planerad |
-| `matlogg_statistik.c` | `berakna_loggstatistik()` | Sabine | – | Planerad |
-| `matlogg_kopiera.c` | `kopiera_matlogg()` | Elma | – | Planerad |
-| `matlogg_frigor.c` | `frigor_matlogg()` | Sabine | – | Planerad |
+| `matlogg_lagg_till.c` | `lagg_till_matning()` | Dalila | – | Genomförd |
+| `matlogg_ta_bort.c` | `ta_bort_senaste_matning()` | Aktham | – | Genomförd |
+| `matlogg_skriv.c` | `skriv_matlogg()` | Oscar | – | Genomförd |
+| `matlogg_statistik.c` | `berakna_loggstatistik()` | Sabine | – | Genomförd |
+| `matlogg_kopiera.c` | `kopiera_matlogg()` | Elma | – | Genomförd |
+| `matlogg_frigor.c` | `frigor_matlogg()` | Sabine | – | Genomförd |
 
 ---
 
@@ -272,7 +309,7 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. De fem nya medlemsfunktionsfilerna för Uppdrag 8 är planerade tills de har lagts till i repositoryt.
+Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Uppdrag 9 utökar filstrukturen med tre headerfiler och sex implementationsfiler. De nya filerna är planerade tills de har lagts till i repositoryt.
 
 ```text
 Group_project/
@@ -308,11 +345,20 @@ Group_project/
 ├── sensorobjekt_bytnamn.cpp
 ├── sensorobjekt_skriv.cpp
 ├── sensorobjekt_jamfor.cpp
-├── sensorobjekt_hamtanamn.cpp     # Uppdrag 8, planerad
-├── sensorobjekt_hamtavarde.cpp    # Uppdrag 8, planerad
-├── sensorobjekt_hamtaantal.cpp    # Uppdrag 8, planerad
-├── sensorobjekt_sattantal.cpp     # Uppdrag 8, planerad
-└── sensorobjekt_giltig.cpp        # Uppdrag 8, planerad
+├── sensorobjekt_hamtanamn.cpp     # Uppdrag 8
+├── sensorobjekt_hamtavarde.cpp    # Uppdrag 8
+├── sensorobjekt_hamtaantal.cpp    # Uppdrag 8
+├── sensorobjekt_sattantal.cpp     # Uppdrag 8
+├── sensorobjekt_giltig.cpp        # Uppdrag 8
+├── temperatursensor_klass.h      # Uppdrag 9, planerad
+├── rorelsesensor_klass.h         # Uppdrag 9, planerad
+├── fuktsensor_klass.h            # Uppdrag 9, planerad
+├── temperatursensor_konstruktor.cpp # Uppdrag 9, planerad
+├── temperatursensor_fahrenheit.cpp  # Uppdrag 9, planerad
+├── rorelsesensor_konstruktor.cpp     # Uppdrag 9, planerad
+├── rorelsesensor_larm.cpp            # Uppdrag 9, planerad
+├── fuktsensor_konstruktor.cpp        # Uppdrag 9, planerad
+└── fuktsensor_kritisk.cpp            # Uppdrag 9, planerad
 ```
 
 - `main.cpp` – programmets meny och anrop till funktionerna.
@@ -323,6 +369,8 @@ Group_project/
 - `sensorobjekt_hamta*.cpp` – getters för namn, senaste värde och antal mätningar (Uppdrag 8).
 - `sensorobjekt_sattantal.cpp` – setter med validering av antal mätningar (Uppdrag 8).
 - `sensorobjekt_giltig.cpp` – kontroll av sensorns giltighet (Uppdrag 8).
+- `temperatursensor_klass.h`, `rorelsesensor_klass.h`, `fuktsensor_klass.h` – subklassernas deklarationer (Uppdrag 9).
+- `temperatursensor_*.cpp`, `rorelsesensor_*.cpp`, `fuktsensor_*.cpp` – individuella implementationer (Uppdrag 9).
 - `README.md` – planering, ansvar, test och dokumentation.
 - `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
 - `Makefile` – automatiserad byggning och rensning av programmet.
@@ -377,7 +425,7 @@ make clean
 
 > Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
 
-**Uppdrag 6–8 – C++20 med Makefile (Windows / PowerShell):**
+**Uppdrag 6–9 – C++20 med Makefile (Windows / PowerShell):**
 
 ```powershell
 mingw32-make
@@ -394,3 +442,6 @@ make
 > Bekräfta programmets faktiska filnamn i `Makefile`. Uppdrag 7 kräver att `KALLOR` innehåller `sensorobjekt_klass.cpp` och de sex medlemsfunktionsfilerna innan slutversionen byggs. Använd `g++` med `-std=c++20`; behåll övriga befintliga källfiler.
 
 > **Uppdrag 8:** Lägg till `sensorobjekt_hamtanamn.cpp`, `sensorobjekt_hamtavarde.cpp`, `sensorobjekt_hamtaantal.cpp`, `sensorobjekt_sattantal.cpp` och `sensorobjekt_giltig.cpp` i `KALLOR` utan att lägga till dubbla poster eller tomma fortsättningsrader. Anpassa byggkommandot till den faktiska `Makefile`-versionen.
+
+
+> **Uppdrag 9:** När Del 1 och Del 2 är implementerade läggs de sex nya `.cpp`-filerna till i `Makefile` (`KALLOR`) och menyval 34–39 testas. Bygg med `g++` och `-std=c++20`. Kör `mingw32-make clean` följt av `mingw32-make` på Windows eller `make clean` följt av `make` på Linux/macOS. Kontrollera att även menyval 25–33 fungerar. Fullständig byggning kan kräva att alla individuella delar har integrerats.
