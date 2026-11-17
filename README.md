@@ -12,6 +12,56 @@ Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskni
 
 ---
 
+## Uppdrag 10 – Sensorerna blir polymorfiska
+
+*Polymorfism i C++20: `virtual`, `override`, abstrakt basklass, `Sensor*` och virtuell destruktor. Menyval 25–33 uppdateras; menyval 34–39 från Uppdrag 9 behålls.*
+
+### Syfte och mål
+
+I Uppdrag 10 vidareutvecklas sensorhierarkin från Uppdrag 9. `Sensor` blir en abstrakt basklass genom `hamtaTyp() const = 0`. Tre konkreta sensorer hanteras via en gemensam array av `Sensor*`, där `skrivUt()` väljer rätt implementation vid körning. Destruktorn görs virtuell så att objekten kan frigöras korrekt via basklasspekare.
+
+### Del 1 – Gemensam förberedelse
+
+Dalila ansvarar för att förbereda den gemensamma kodstrukturen inför Uppdrag 10. Gruppen granskar ändringarna innan de mergas till `main`.
+
+1. **Git:** Uppdatera från main och skapa en egen branch för förberedelsen.
+2. **`sensorobjekt_klass.h`:** Gör `skrivUt()` och destruktorn virtuella samt lägg till `hamtaTyp() const = 0`.
+3. **Subklassernas headerfiler:** Lägg till `override` för `hamtaTyp()` och `skrivUt()` i `TemperatureSensor`, `MotionSensor` och `HumiditySensor`.
+4. **`main.cpp`:** Ersätt sensorarrayen med `Sensor* sensorer[3]` och skapa sensorerna med `new`.
+5. **Menyval 25–33:** Anpassa anropen till pekarsyntax (`->`) och visa sensortypen i menyval 31.
+6. **Menyval 0:** Frigör sensorerna med `delete`.
+7. **`Makefile`:** Lägg till de sex nya `.cpp`-filerna i `KALLOR`.
+8. **GitHub:** Committa, pusha och skapa en Pull Request för gruppens granskning.
+
+**Observera:** Direkt efter Del 1 kan projektet ge länkningsfel eftersom de sex nya medlemsfunktionerna ännu inte har implementerats. Detta är väntat tills Del 2 är färdig och integrerad.
+
+### Del 2 – Individuell implementering och föreslagen arbetsfördelning
+
+**Ansvarsfördelning:** Gruppen har kommit överens om fördelningen enligt tabellen nedan. Dalila ansvarar för Del 1. I Del 2 fördelas sex filer mellan fem medlemmar, där Oscar ansvarar för två filer.
+
+| Del | Fil | Funktion / uppgift | Föreslagen ansvarig | Menyval för test | Granskare | Status |
+|---|---|---|---|---|---|---|
+| 1 | `temperatursensor_typ.cpp` | `TemperatureSensor::hamtaTyp()` – returnera `"Temperatursensor"` | Sabina    | 31 | – | Föreslagen |
+| 2 | `temperatursensor_skrivut.cpp` | `TemperatureSensor::skrivUt()` – basklassens utskrift, enhet och Fahrenheit | Aktham | 25 | – | Föreslagen |
+| 3 | `rorelsesensor_typ.cpp` | `MotionSensor::hamtaTyp()` – returnera `"Rorelsesensor"` | Elma | 31 | – | Föreslagen |
+| 4 | `rorelsesensor_skrivut.cpp` | `MotionSensor::skrivUt()` – basklassens utskrift och rörelsestatus | Dalila | Test via `MotionSensor` | – | Föreslagen |
+| 5 | `fuktsensor_typ.cpp` | `HumiditySensor::hamtaTyp()` – returnera `"Fuktsensor"` | Oscar | 31 | – | Föreslagen |
+| 6 | `fuktsensor_skrivut.cpp` | `HumiditySensor::skrivUt()` – basklassens utskrift, kritisk gräns och eventuell varning | Oscar | 25 | – | Föreslagen |
+
+**Arbetssteg för varje medlem:**
+
+1. Hämta senaste `main` efter den gemensamma förberedelsen och skapa en egen branch, till exempel `dittnamn/uppdrag10`.
+2. Implementera tilldelad medlemsfunktion i rätt `.cpp`-fil och använd deklarationen i respektive `*_klass.h`.
+3. Anropa `Sensor::skrivUt()` uttryckligen där uppgiften kräver basklassens utskrift; anropa inte `skrivUt()` rekursivt.
+4. Kontrollera funktionens resultat. Testa hela programmet när alla sex implementationer är integrerade.
+5. Committa endast relevanta filer, pusha branchen och skapa en Pull Request för granskning.
+6. Granska och merga Pull Requests en i taget enligt [WORKFLOW.md](WORKFLOW.md). Uppdatera status och granskare i tabellen.
+
+
+**Beslut/anteckningar:** Gruppen har kommit överens om ansvarsfördelningen enligt tabellen ovan. Dalila ansvarar för Del 1 – Gemensam förberedelse. Del 2 påbörjas efter att Del 1 har granskats och mergats till `main`. Byggresultat och granskning dokumenteras när respektive del är klar.
+
+---
+
 ## Uppdrag 9 – Arv och sensorhierarki
 
 I Uppdrag 9 vidareutvecklas `Sensor` från Uppdrag 7–8 till en basklass för tre subklasser: `TemperatureSensor`, `MotionSensor` och `HumiditySensor`. Med `public` arv återanvänds gemensamma attribut och funktioner, medan varje sensortyp får sin egen funktionalitet.
@@ -95,18 +145,6 @@ PR:erna granskas och mergas en i taget enligt [WORKFLOW.md](WORKFLOW.md). Efter 
 
 Samtliga filer ligger i projektets rot och är även upptagna i avsnittet **Filstruktur** nedan.
 
-### Bygg och test
-
-När samtliga funktioner är implementerade och mergade kör gruppen:
-
-```bash
-make clean
-make
-./verktygslada
-```
-
-På Windows/PowerShell används motsvarande Make-kommando och `./verktygslada.exe` (eller `.\verktygslada.exe`) beroende på hur programmets körbara fil byggs.
-
 **Beslut/anteckningar:** Sabine har förberett Del 1. Varje medlem ansvarar för sin tilldelade funktion i Del 2. Teststatus, granskare och färdigställande dokumenteras när de är verifierade.
 
 ---
@@ -185,9 +223,9 @@ Arbetsfördelningen är bekräftad. Aktham ansvarar för grundfilerna och sina t
 
 - [x] `g++` bygger källfilerna med `-Wall -Wextra -Wpedantic -std=c++20` utan varningar.
 - [x] C++-filändelserna och `Makefile` fungerar tillsammans.
-- [ ] Menyval 1–12 är omskrivna till `std::cout` och `std::cin`.
-- [ ] `storst_rektangel()` och `byt_plats()` använder referenser.
-- [ ] Alla 24 menyval är funktionstestade efter Del 2.
+- [x] Menyval 1–12 är omskrivna till `std::cout` och `std::cin`.
+- [x] `storst_rektangel()` och `byt_plats()` använder referenser.
+- [x] Alla 24 menyval är funktionstestade efter Del 2.
 
 **Beslut/anteckningar:** Del 1 är förberedd av Sabine. Ansvariga i Del 2 är föreslagna utifrån tidigare uppdrag; gruppen bekräftar dem. Status för individuella uppgifter uppdateras efter test och merge. Se [Bygg och kör](#bygg-och-kör) för aktuella bygg- och körkommandon.
 
@@ -309,7 +347,7 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Uppdrag 9 utökar filstrukturen med tre headerfiler och sex implementationsfiler. De nya filerna är planerade tills de har lagts till i repositoryt.
+Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Uppdrag 9 utökar filstrukturen med tre headerfiler och sex implementationsfiler. Uppdrag 10 lägger till ytterligare sex implementationsfiler för polymorfism. Nya filer är planerade tills de faktiskt har lagts till i repositoryt.
 
 ```text
 Group_project/
@@ -350,15 +388,21 @@ Group_project/
 ├── sensorobjekt_hamtaantal.cpp    # Uppdrag 8
 ├── sensorobjekt_sattantal.cpp     # Uppdrag 8
 ├── sensorobjekt_giltig.cpp        # Uppdrag 8
-├── temperatursensor_klass.h      # Uppdrag 9, planerad
-├── rorelsesensor_klass.h         # Uppdrag 9, planerad
-├── fuktsensor_klass.h            # Uppdrag 9, planerad
-├── temperatursensor_konstruktor.cpp # Uppdrag 9, planerad
-├── temperatursensor_fahrenheit.cpp  # Uppdrag 9, planerad
-├── rorelsesensor_konstruktor.cpp     # Uppdrag 9, planerad
-├── rorelsesensor_larm.cpp            # Uppdrag 9, planerad
-├── fuktsensor_konstruktor.cpp        # Uppdrag 9, planerad
-└── fuktsensor_kritisk.cpp            # Uppdrag 9, planerad
+├── temperatursensor_klass.h      # Uppdrag 9 
+├── rorelsesensor_klass.h         # Uppdrag 9
+├── fuktsensor_klass.h            # Uppdrag 9
+├── temperatursensor_konstruktor.cpp # Uppdrag 9
+├── temperatursensor_fahrenheit.cpp  # Uppdrag 9
+├── rorelsesensor_konstruktor.cpp     # Uppdrag 9
+├── rorelsesensor_larm.cpp            # Uppdrag 9
+├── fuktsensor_konstruktor.cpp        # Uppdrag 9
+├── fuktsensor_kritisk.cpp            # Uppdrag 9
+├── temperatursensor_typ.cpp          # Uppdrag 10, planerad
+├── temperatursensor_skrivut.cpp       # Uppdrag 10, planerad
+├── rorelsesensor_typ.cpp             # Uppdrag 10, planerad
+├── rorelsesensor_skrivut.cpp          # Uppdrag 10, planerad
+├── fuktsensor_typ.cpp                # Uppdrag 10, planerad
+└── fuktsensor_skrivut.cpp             # Uppdrag 10, planerad
 ```
 
 - `main.cpp` – programmets meny och anrop till funktionerna.
@@ -370,7 +414,8 @@ Group_project/
 - `sensorobjekt_sattantal.cpp` – setter med validering av antal mätningar (Uppdrag 8).
 - `sensorobjekt_giltig.cpp` – kontroll av sensorns giltighet (Uppdrag 8).
 - `temperatursensor_klass.h`, `rorelsesensor_klass.h`, `fuktsensor_klass.h` – subklassernas deklarationer (Uppdrag 9).
-- `temperatursensor_*.cpp`, `rorelsesensor_*.cpp`, `fuktsensor_*.cpp` – individuella implementationer (Uppdrag 9).
+- `temperatursensor_*.cpp`, `rorelsesensor_*.cpp`, `fuktsensor_*.cpp` – individuella implementationer (Uppdrag 9–10).
+- `*_typ.cpp`, `*_skrivut.cpp` för de tre sensortyperna – polymorfa medlemsfunktioner (Uppdrag 10).
 - `README.md` – planering, ansvar, test och dokumentation.
 - `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
 - `Makefile` – automatiserad byggning och rensning av programmet.
@@ -425,7 +470,7 @@ make clean
 
 > Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
 
-**Uppdrag 6–9 – C++20 med Makefile (Windows / PowerShell):**
+**Uppdrag 6–10 – C++20 med Makefile (Windows / PowerShell):**
 
 ```powershell
 mingw32-make
@@ -445,3 +490,5 @@ make
 
 
 > **Uppdrag 9:** När Del 1 och Del 2 är implementerade läggs de sex nya `.cpp`-filerna till i `Makefile` (`KALLOR`) och menyval 34–39 testas. Bygg med `g++` och `-std=c++20`. Kör `mingw32-make clean` följt av `mingw32-make` på Windows eller `make clean` följt av `make` på Linux/macOS. Kontrollera att även menyval 25–33 fungerar. Fullständig byggning kan kräva att alla individuella delar har integrerats.
+
+> **Uppdrag 10:** Efter den gemensamma omstruktureringen krävs samtliga sex nya `*_typ.cpp`- och `*_skrivut.cpp`-filer i `KALLOR` för fullständig länkning. Kör `mingw32-make clean` och `mingw32-make` på Windows eller `make clean` och `make` på Linux/macOS. Testa menyval 25–33 samt att destruktorerna körs vid avslut.
