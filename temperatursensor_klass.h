@@ -11,6 +11,8 @@ class TemperatureSensor : public Sensor {
                             const char *enhetsnamn);
         const char *hamtaEnhet() const;
         double hamtaSomFahrenheit() const;
+        const char *hamtaTyp() const override;
+        void skrivUt() const override;
 };
 
 #endif

@@ -13,7 +13,7 @@ class Sensor {
     Sensor(const char* sensornamn, double startvarde);
 
     // Destructor
-    ~Sensor();
+    virtual ~Sensor();
 
     // Member functions
     void uppdateraVarde(double nyttVarde);
@@ -21,13 +21,14 @@ class Sensor {
     bool arInomGrans(double min, double max) const;
     bool harHogreVarde(const Sensor& annan) const;
     bool bytNamn(const char *nyttNamn);
-    void skrivUt() const;
+    virtual void skrivUt() const;
 
     const char *hamtaNamn() const;
     double hamtaSenasteVarde() const;
     int hamtaAntalMatningar() const;
     bool sattAntalMatningar(int nyttAntal);
     bool arGiltig() const;
+    virtual const char *hamtaTyp() const = 0;
 };
 
 #endif
