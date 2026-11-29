@@ -54,6 +54,13 @@ static void skriv_meny(void)
     printf("38. Visa fuktsensorns kritiska grans\n");
     printf("39. Kontrollera om fuktsensorn ar kritiskt fuktig\n");
     printf("40. Lagg till en ny sensor\n");
+    printf("41. Lagg till en anteckning\n");
+    printf("42. Visa alla anteckningar\n");
+    printf("43. Sok efter ett ord i anteckningarna\n");
+    printf("44. Sortera anteckningarna\n");
+    printf("45. Ta bort en anteckning\n");
+    printf("46. Rensa alla anteckningar\n");
+
     printf("0. Avsluta\n");
     printf("Val: ");
 }
@@ -65,6 +72,7 @@ int main(void)
     Sensormatning *sensorregister = NULL;
     int sensorregister_antal = 0;
     std::vector<Sensor *> sensorer;
+    std::vector<std::string> anteckningar; // Deklaration
     sensorer.push_back(new TemperatureSensor("Temp-ute", 18.5, "Celsius"));
     sensorer.push_back(new TemperatureSensor("Temp-inne", 21.0, "Celsius"));
     sensorer.push_back(new HumiditySensor("Luftfuktighet", 45.0, 70.0));
@@ -585,6 +593,76 @@ int main(void)
             std::cout << "Sensor tillagd. Antal sensorer nu: " << sensorer.size()
                       << "\n";
             break;
+        }
+
+        case 41: {
+        std::cin.ignore();
+        std::string anteckning;
+        std::cout << "Skriv din anteckning: ";
+        std::getline(std::cin, anteckning);
+        anteckningar.push_back(anteckning);
+        std::cout << "Anteckning tillagd. Antal: " << anteckningar.size() << "\n";
+        break;
+        }
+
+        case 42:
+        if (anteckningar.empty()) {
+            std::cout << "Inga anteckningar än.\n";
+        } else {
+            for (size_t i = 0; i < anteckningar.size(); i++) {
+                std::cout << i << ": " << anteckningar[i] << "\n";
+            }
+        }
+        break;
+
+        case 43: {
+        std::cin.ignore();
+        std::string sokord;
+        std::cout << "Sok efter ordet: ";
+        std::getline(std::cin, sokord);
+
+        bool hittad = false;
+        for (size_t i = 0; i < anteckningar.size(); i++) {
+            if (anteckningar[i].find(sokord) != std::string::npos) {
+                std::cout << i << ": " << anteckningar[i] << "\n";
+                hittad = true;
+            }
+        }
+        if (!hittad) {
+            std::cout << "Hittade ingen anteckning med ordet \"" << sokord << "\".\n";
+        }
+        break;
+        }
+
+        case 44:
+        std::sort(anteckningar.begin(), anteckningar.end());
+        std::cout << "Anteckningarna ar nu sorterade i bokstavsordning.\n";
+        break;
+
+        case 45: {
+        if (anteckningar.empty()) {
+            std::cout << "Inga anteckningar att ta bort.\n";
+            break;
+        }
+        int index;
+        std::cout << "Vilket index vill du ta bort (0-"
+                << (anteckningar.size() - 1) << ")? ";
+        std::cin >> index;
+        anteckningar.erase(anteckningar.begin() + index);
+        std::cout << "Borttagen. Antal kvar: " << anteckningar.size() << "\n";
+        break;
+        }
+
+        case 46: {
+        std::cout << "Antal anteckningar just nu: " << anteckningar.size() << "\n";
+        std::cout << "Rensa alla (1 = ja, 0 = nej)? ";
+        int svar;
+        std::cin >> svar;
+        if (svar == 1) {
+            anteckningar.clear();
+            std::cout << "Alla anteckningar rensade.\n";
+        }
+        break;
         }
 
         case 0:
