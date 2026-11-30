@@ -12,6 +12,57 @@ Gruppens gemensamma arbetsmall för planering, branches, Pull Requests, granskni
 
 ---
 
+## Uppdrag 11 – Standardbiblioteket tar över
+
+*STL i C++20: `std::vector`, `std::string`, iteratorer och `<algorithm>`. Mätloggen och sensorlistan refaktoreras; menyval 40–46 läggs till.*
+
+### Syfte och mål
+
+I Uppdrag 11 ersätts egen dynamisk minneshantering med standardbibliotekets containrar. Mätloggen använder `std::vector<double>`, den polymorfiska sensorlistan använder `std::vector<Sensor*>`, och gruppen bygger ett anteckningssystem med `std::vector<std::string>`. Befintliga funktioner ska fortsatt fungera.
+
+### Del 1 – Gemensam refaktorering
+
+**Elma har slutfört och pushat Del 1.** Nedan sammanfattas ändringarna enligt uppdragsbeskrivningen.
+
+1. **`main.cpp`, menyval 13–18:** Ersätt den gamla dynamiska mätloggen med `std::vector<double>` och funktioner som `push_back()`, `pop_back()`, `clear()`, `std::min_element()` och `std::max_element()`.
+2. **`main.cpp`, menyval 25–40:** Ersätt den fasta sensorarrayen med `std::vector<Sensor*>`, uppdatera index-/menyhanteringen och lägg till menyval 40 för nya sensorer under körning.
+3. **`main.cpp`, menyval 0:** Ta bort gammal frigöring av mätloggen; frigör fortfarande varje heap-allokerad sensor med `delete`.
+4. **`Makefile`:** Ta bort de sex gamla `matlogg_*.cpp` från `KALLOR` eftersom deras funktioner ersätts i `main.cpp`.
+5. **Gamla mätloggsfiler:** Uppdraget anger `git rm` för sex filer. De behålls som historiska poster i README:s filstruktur med tydlig kommentar, men ska inte ingå i den aktuella byggningen.
+
+**Observera:** `std::vector<Sensor*>` frigör sin egen lagring automatiskt, men inte de sensorobjekt som skapats med `new`. Dessa måste fortfarande `delete`:as.
+
+### Del 2 – Anteckningar med STL och föreslagen arbetsfördelning
+
+**Ansvarsfördelning:** Förslag från gruppchatten: sex menyval fördelas mellan fem medlemmar. Fördelningen anges som *föreslagen* tills gruppen bekräftar den; status och granskare uppdateras efter respektive PR.
+
+| Del | Fil / modul | Funktion / uppgift | Föreslagen ansvarig | Menyval för test | Granskare | Status |
+|---|---|---|---|---|---|---|
+| 2 | `main.cpp` | Lägg till anteckning med `std::vector<std::string>::push_back()` | Elma | 41 | – | Föreslagen |
+| 2 | `main.cpp` | Visa anteckningar med range-baserad `for` | Oscar | 42 | – | Föreslagen |
+| 2 | `main.cpp` | Sök efter ord med `std::string::find()` | Sabine | 43 | – | Föreslagen |
+| 2 | `main.cpp` | Sortera anteckningar alfabetiskt med `std::sort()` | Aktham | 44 | – | Föreslagen |
+| 2 | `main.cpp` | Ta bort anteckning med iterator-aritmetik och `erase()` | Elma | 45 | – | Föreslagen |
+| 2 | `main.cpp` | Visa antal och rensa anteckningar med `size()` och `clear()` | Dalila | 46 | – | Föreslagen |
+
+**Gemensam förberedelse:** En medlem lägger in `std::vector<std::string> anteckningar;` i `main()` och menyraderna 41–46 i `skriv_meny()`. Ändringen integreras först, så att övriga medlemmar kan basera sina branches på samma kod.
+
+**Arbetssteg för varje medlem:**
+
+1. Kontrollera `git status`, hämta senaste `main` och skapa en egen branch, till exempel `<namn>/uppdrag11`.
+2. Lägg endast till det tilldelade `case`-blocket i `main.cpp`, ovanför `case 0`, och undvik ändringar i andras menyval.
+3. Kontrollera `#include <vector>`, `<string>` och `<algorithm>`; bygg och testa ditt eget menyval med relevant testdata.
+4. Committa relevanta ändringar, pusha branchen och skapa PR för granskning enligt [WORKFLOW.md](WORKFLOW.md).
+5. Merga en PR i taget, uppdatera efter varje merge och kör gemensamma tester av menyval 40–46.
+
+### Beslut/anteckningar och test
+
+- **Planering:** Fördelning, menyval och ansvariga framgår av tabellen ovan.
+- **Filer:** Uppdrag 11 kräver inga nya fristående `.cpp`- eller `.h`-filer enligt uppgiftsbeskrivningen. Ändringarna görs huvudsakligen i `main.cpp` samt i `Makefile` vid borttagning av äldre mätloggskällor.
+- **Verifiering kvarstår:** Bygg utan varningar med C++20, bekräfta att gamla mätloggsfiler inte ingår i `KALLOR`, testa att menyval 40 kan skapa fler än tre sensorer och kontrollera hela anteckningsflödet 41–46.
+
+---
+
 ## Uppdrag 10 – Sensorerna blir polymorfiska
 
 *Polymorfism i C++20: `virtual`, `override`, abstrakt basklass, `Sensor*` och virtuell destruktor. Menyval 25–33 uppdateras; menyval 34–39 från Uppdrag 9 behålls.*
@@ -347,7 +398,7 @@ Funktionerna ska kunna lägga till, skriva ut, beräkna medelvärde, söka efter
 
 ## Filstruktur
 
-Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Uppdrag 9 utökar filstrukturen med tre headerfiler och sex implementationsfiler. Uppdrag 10 lägger till ytterligare sex implementationsfiler för polymorfism. Nya filer är planerade tills de faktiskt har lagts till i repositoryt.
+Filerna ligger i projektets rot. Från Uppdrag 6 används `.cpp` för C++-källfilerna. Uppdrag 9 utökar filstrukturen med tre headerfiler och sex implementationsfiler. Uppdrag 10 lägger till ytterligare sex implementationsfiler för polymorfism. Uppdrag 11 ändrar främst `main.cpp` och `Makefile` och kräver inga nya fristående källfiler. Filträdet nedan återger README:s tidigare filförteckning, kompletterad med statusnoteringar; det är inte en verifierad lista över filerna i senaste `main`.
 
 ```text
 Group_project/
@@ -363,12 +414,12 @@ Group_project/
 ├── primtal.cpp
 ├── fizzbuzz.cpp
 ├── kalkylator.cpp
-├── matlogg_lagg_till.cpp
-├── matlogg_ta_bort.cpp
-├── matlogg_skriv.cpp
-├── matlogg_statistik.cpp
-├── matlogg_kopiera.cpp
-├── matlogg_frigor.cpp
+├── matlogg_lagg_till.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
+├── matlogg_ta_bort.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
+├── matlogg_skriv.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
+├── matlogg_statistik.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
+├── matlogg_kopiera.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
+├── matlogg_frigor.cpp  # Historisk post: Uppdrag 11 anger borttagning; ej i KALLOR
 ├── sensor_lagg_till.cpp
 ├── sensor_skriv.cpp
 ├── sensor_medelvarde.cpp
@@ -397,15 +448,17 @@ Group_project/
 ├── rorelsesensor_larm.cpp            # Uppdrag 9
 ├── fuktsensor_konstruktor.cpp        # Uppdrag 9
 ├── fuktsensor_kritisk.cpp            # Uppdrag 9
-├── temperatursensor_typ.cpp          # Uppdrag 10, planerad
-├── temperatursensor_skrivut.cpp       # Uppdrag 10, planerad
-├── rorelsesensor_typ.cpp             # Uppdrag 10, planerad
-├── rorelsesensor_skrivut.cpp          # Uppdrag 10, planerad
-├── fuktsensor_typ.cpp                # Uppdrag 10, planerad
-└── fuktsensor_skrivut.cpp             # Uppdrag 10, planerad
+├── temperatursensor_typ.cpp          # Uppdrag 10
+├── temperatursensor_skrivut.cpp       # Uppdrag 10
+├── rorelsesensor_typ.cpp             # Uppdrag 10
+├── rorelsesensor_skrivut.cpp          # Uppdrag 10
+├── fuktsensor_typ.cpp                # Uppdrag 10
+└── fuktsensor_skrivut.cpp             # Uppdrag 10
 ```
 
-- `main.cpp` – programmets meny och anrop till funktionerna.
+**Uppdrag 11 – filstruktur:** De sex äldre `matlogg_*.cpp`-posterna behålls här av historiska skäl. Enligt uppdraget ska filerna tas bort från repositoryt och från `KALLOR` i `Makefile`. Kontrollera deras faktiska status i senaste `main`. Inga nya fristående `.cpp`- eller `.h`-filer krävs för anteckningarna; funktionerna 41–46 och `std::vector<std::string>` läggs i `main.cpp`.
+
+- `main.cpp` – programmets meny och anrop till funktionerna; i Uppdrag 11 även `matlogg`, dynamisk sensorlista, menyval 40 och anteckningar 41–46.
 - `verktyg.h` – funktionsdeklarationer.
 - `*.cpp` – funktionernas implementationer.
 - `sensorobjekt_klass.h` – Sensor-typens attribut och medlemsfunktioner.
@@ -418,7 +471,7 @@ Group_project/
 - `*_typ.cpp`, `*_skrivut.cpp` för de tre sensortyperna – polymorfa medlemsfunktioner (Uppdrag 10).
 - `README.md` – planering, ansvar, test och dokumentation.
 - `WORKFLOW.md` – gruppens gemensamma arbetsflöde för Git och Pull Requests.
-- `Makefile` – automatiserad byggning och rensning av programmet.
+- `Makefile` – automatiserad byggning och rensning av programmet; i Uppdrag 11 tas gamla mätloggsfiler bort från `KALLOR`.
 - `.gitignore` – filer som inte ska sparas i Git, till exempel kompilerade program.
 
 ---
@@ -470,7 +523,7 @@ make clean
 
 > Programfilens namn på Linux/macOS beror på hur `Makefile` är skriven.
 
-**Uppdrag 6–10 – C++20 med Makefile (Windows / PowerShell):**
+**Uppdrag 6–11 – C++20 med Makefile (Windows / PowerShell):**
 
 ```powershell
 mingw32-make
@@ -492,3 +545,24 @@ make
 > **Uppdrag 9:** När Del 1 och Del 2 är implementerade läggs de sex nya `.cpp`-filerna till i `Makefile` (`KALLOR`) och menyval 34–39 testas. Bygg med `g++` och `-std=c++20`. Kör `mingw32-make clean` följt av `mingw32-make` på Windows eller `make clean` följt av `make` på Linux/macOS. Kontrollera att även menyval 25–33 fungerar. Fullständig byggning kan kräva att alla individuella delar har integrerats.
 
 > **Uppdrag 10:** Efter den gemensamma omstruktureringen krävs samtliga sex nya `*_typ.cpp`- och `*_skrivut.cpp`-filer i `KALLOR` för fullständig länkning. Kör `mingw32-make clean` och `mingw32-make` på Windows eller `make clean` och `make` på Linux/macOS. Testa menyval 25–33 samt att destruktorerna körs vid avslut.
+
+
+> **Uppdrag 11 – Bygg och test:** Hämta senaste `main` innan bygget. `Makefile` ska inte längre ha de sex gamla `matlogg_*.cpp` i `KALLOR`. Kör en ren byggning och kontrollera först menyval 13–18 och 25–40. När Del 2 är integrerad, testa 41–46 i ordning: lägg till, visa, sök, sortera, ta bort och rensa. Kontrollera att varningar saknas med `-Wall -Wextra -Wpedantic -std=c++20`. Inga nya separata källfiler krävs för Del 2.
+
+**Uppdrag 11 – Ren byggning och körning (Windows / PowerShell):**
+
+```powershell
+mingw32-make clean
+mingw32-make
+.\verktygslada.exe
+```
+
+**Uppdrag 11 – Linux / macOS:**
+
+```bash
+make clean
+make
+./verktygslada
+```
+
+> Den faktiska körbara filens namn och kompilatorflaggor styrs av aktuell `Makefile`. Koden har inte byggts eller testats i samband med denna README-uppdatering.
